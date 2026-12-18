@@ -1,4 +1,4 @@
-# Reloading Tracker 2.19.1: User Guide
+# Reloading Tracker 2.20.1: User Guide
 
 Reloading Tracker is your complete bench-to-range companion. It starts as a production log: define your loads, record every pressing session with a unique lot number, and print a label for every box on your shelf.
 
@@ -7,7 +7,7 @@ It grows with you from there. Keep one inventory of your components. Work up new
 If you also care about costs, the app covers that too. Compare your reloads with factory ammunition, track how close you are to paying off your equipment, and see a side-by-side cost breakdown for any mix of loads. This part is optional; plenty of reloaders just want the log and the data.
 
 
-> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.19.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
+> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.20.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
 
 
 Want to try it out first?
@@ -65,6 +65,7 @@ Enjoying Reloading Tracker? New features, bug fixes, and late-night coding sessi
    - [Managing Range Sessions](#62-managing-range-sessions)
    - [Starring Sessions](#63-starring-sessions)
    - [Range Log Statistics](#64-range-log-statistics)
+   - [Field Sheet](#65-field-sheet)
 7. [Targets](#7-targets)
    - [Target Analysis](#71-target-analysis-sub-tab)
      - [Creating a Target Record](#711-creating-a-target-record)
@@ -368,7 +369,7 @@ Ammo with a photo (see [2.1](#21-adding-a-reload-entry)) shows it as a thumbnail
 
 **The printed Data Sheet**
 
-Click the ammo's name on its card or table row to open its **Data Sheet**. You can also click the print button and choose **Data Sheet**. It sums up one load on a single page, in the same style as the range report (see [6.2](#62-managing-range-sessions)). The dialog shows it exactly as it prints.
+Click the ammo's name on its card or table row to open its **Data Sheet**. You can also click the print button and choose **Data Sheet**. It sums up one load on a single page when it fits; with many sessions or Journal lots it prints at full size over several pages. It's in the same style as the range report (see [6.2](#62-managing-range-sessions)). The dialog shows it exactly as it prints. The **Binder** switch adds room for punched holes (see [6.2](#62-managing-range-sessions)).
 
 - At the top: the ammo's photo on the left of its name, with the caliber, type and status below. The cost per round sits on the right.
 - When you've shot it, a strip with rounds fired, average velocity with SD, and the best group.
@@ -377,9 +378,9 @@ Click the ammo's name on its card or table row to open its **Data Sheet**. You c
 - **Charge workup**, a chart of the ladder, when there's development data (see below).
 - **Performance by COAL** (or **CBTO**) and a **Seating workup** chart, when the load has a seating ladder (see below).
 - **Velocity & group by charge**, for a reload without a workup that you've fired at two or more charges: the same chart as the Charge Workup panel, from your Range Log lots.
-- **Range sessions** with a by-lot table, and **Journal lots**, when printed from the Range Log statistics. With these, the sheet is titled **Ammo Range Report**; opened elsewhere it's the **Ammo Datasheet**.
+- **Range sessions**, a **By lot** table and **Journal lots**, when printed from the Range Log statistics. With range sessions, the sheet is titled **Ammo Range Report**; opened elsewhere it's the **Ammo Datasheet**.
 
-The switches at the top: **Units** (Imperial or Metric, for velocity, groups and distances), **Highlight** (inches or MOA first, mm/cm or MIL in metric, shown when there's a group), **Include Journal lots** and **Include photos**. **Units** starts at your Settings choice. Once you change it here, the data sheet remembers your choice. The app also remembers **Highlight**. A long sheet shrinks to fit one page when printed.
+The options sit in two rows. The first sets how the sheet reads: **Units** (Imperial or Metric, for velocity, groups and distances), **Highlight** (inches or MOA first, mm/cm or MIL in metric, shown when there's a group) and **Binder**. The second, **Include**, picks what it shows: **Range sessions**, **By lot**, **Journal lots** and **Photos**. Range sessions, By lot and Journal lots start off, so the report stays short; tick them to add them. **Units** starts at your Settings choice. The app remembers all these choices for next time. A long sheet shrinks to fit one page when printed.
 
 ![Screenshot: Printed load data sheet showing the reload component photo strip in the Components section](./images/datasheet-component-photos.png)
 
@@ -687,7 +688,7 @@ Click **Save**. The card appears in its section right away.
 
 Each component card shows:
 - The photo (or type icon) and name, with a one-line spec summary under the name, e.g. *124 gr · .355 · 9mm Luger · OAL 1.169 in* for a bullet, or *9mm Luger · 5× reloads* for brass
-- **Stock**: a pill, if you track stock. It's **green** while you have stock, **orange** at or below your alert, and **red** at zero, the same as My Ammo. Powder and shot show two decimals; hover over the pill for the exact amount and your alert level.
+- **Stock**: a pill, if you track stock. It's **green** while you have stock, **orange** at or below your alert, and **red** at zero, the same as My Ammo. Powder and shot show the decimals set in **Decimal Places** in Settings (two to start); hover over the pill for the exact amount and your alert level.
 - **Value on hand**: what that stock is worth, next to the pill
 - **Stock bar**: shown when you set an alert. The bar is your stock and the tick is your alert, on the same scale. With plenty in stock, the bar is full and the tick sits near the start. When stock drops below four times your alert, the tick stays a quarter of the way along and the bar shrinks toward it.
 - **Price**: the cost per unit (e.g. *$22.50/lb*, or *$0.16 ea* for a primer). Prices per pound or kilo always show two decimals. The form keeps the price and quantity you entered; the card and table show only the per-unit cost.
@@ -926,7 +927,7 @@ Each entry row has action buttons on the right:
 | ☆ Star | Marks the entry as a reference lot (starred entries show a coloured accent) |
 | 🎯 Log to Range Log | Opens a short dialog to log rounds fired from this lot today. Shown on lots with rounds left. |
 | ✏️ Edit | Opens the entry for editing; the lot number is fixed and cannot be changed |
-| 🖨 Print | Opens the label print dialog pre-filled with the lot number and quantity |
+| 🖨 Print | Lets you print the lot's label, pre-filled with the lot number and quantity, or a [Field Sheet](#65-field-sheet) with the lot's recipe to take to the range |
 | 📦 Archive | Moves the entry out of the main list. Nothing is lost, and you can restore it any time. |
 | ⋯ More | **Duplicate** copies the entry with the next lot number and the same component lots, handy for pressing another batch at the same settings. **Delete** removes it for good. |
 | 📦 Deduct from stock | Shown only when the load has a linked component with stock set. See below. |
@@ -985,7 +986,9 @@ On narrow screens, each entry stacks its lot, date, load, quantity, remaining ro
 
 ### 5.3 Printing a Lot Label
 
-Click **Print** on any journal entry. The label dialog opens with **LOT** and **QTY** filled in. Check the label and print it.
+Click **Print** on any journal entry and pick **Print Label**. The label dialog opens with **LOT** and **QTY** filled in. Check the label and print it. The same Print button also offers a **Field Sheet** for the lot (see [6.5](#65-field-sheet)).
+
+![Screenshot: Journal Print dialog with Print Label and Field Sheet](./images/journal-print-options.png)
 
 If the entry changes the recipe's charge, COAL, CBTO, or brass, those values print in **blue**, so they stand out on the box. The preview shows them in the same blue, on a white label like the one you'll print.
 
@@ -1103,21 +1106,38 @@ The range report sums up one session on a single page. It opens in a dialog, dra
 At the top: the firearm and its specs, the date, distance, rounds, conditions and session notes. Then one card per lot:
 - The load name, with its lot number, type (Reload or Factory) and status.
 - Average velocity, SD, ES and group size. The average shows how sure it is: *± 7.8 fps at 95%* means the true average is very likely within 7.8 fps.
-- **Lot ammo**: the recipe used for this lot, with ✱ next to values changed from the recipe. Next to it: when the lot was pressed, its size, and the rounds fired today. Range, Journal and load notes follow.
+- **Lot ammo**: the recipe used for this lot, with ✱ next to values changed from the recipe. Next to it: the lot number, when the lot was pressed, its size, and the rounds fired today. Range, Journal and load notes follow.
 - **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. The report prints the view you picked.
-- **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: the extreme spread in large type, where the group hit, and the target's details. The full group statistics follow.
+- **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: where the group hit, the bullet diameter and target notes, and **Velocity details** (shots, slowest, fastest, median and CV) when the lot has a shot string. The full group statistics follow.
 
-The switches at the top of the dialog change the report, and it prints as you set it:
+The options at the top of the dialog change the report, and it prints as you set it. The first row sets how it reads; the **Include** row picks what it shows:
 - **Units**: **Imperial** or **Metric**. It starts at the Range Log setting, and a change here becomes the Range Log setting too. It converts everything at once: velocities (fps or m/s), distances (yd or m), and groups (in or mm/cm, MOA or MIL). Targets are measured again in the chosen units, whatever units they were saved with.
 - **Highlight**: which group figure leads, the size on paper (**Inches** or **mm / cm**) or the angle (**MOA** or **MIL**). The other one follows in grey. It applies to the Group tile, the target summary and the statistics.
 - **Velocity**: **Per shot** or **Distribution**, see above.
-- **Include target photos**: untick it to leave the photos out.
+- **Target photos** (Include row): untick it to leave the photos out. The app remembers this choice.
+- **Binder**: leaves room to punch 3 holes for a binder, with the holes faintly marked on every page. **Single-sided** puts them on the left of every page. **Double-sided** puts them on the left of odd pages and the right of even pages; also turn on two-sided printing in your print dialog. **Off** prints with normal margins. Every report has this switch, and your choice is kept for all of them.
+
+![Screenshot: range report preview with page labels and the Binder switch](./images/range-report-preview.png)
+
+The preview shows the report as the pages it prints, each labelled *Page 1 of 3*, so you can see where pages break before choosing one- or two-sided. A report a little too long for one page is shrunk to fit it. A longer one runs over several pages at full size, and a long table breaks between rows with its header repeated. Reports are laid out for the **Paper Size** in Settings; pick the same paper in your print dialog.
 
 The app remembers your **Units**, **Highlight** and **Velocity** choices for next time. **Highlight** is shared with the other reports and the Performance tab.
 
 Offsets read as a size and a direction, e.g. *1.09 MIL low*. A long report shrinks to fit one page when printed.
 
 Use the **Search** box at the top of the page to filter sessions by firearm, date, lot number, or load name.
+
+**Printing several sessions at once**
+
+Tick the checkbox at the start of each session you want, or the one in the column header to tick every session the search and filters show. A **Print N Reports** button appears in the page header. Click it.
+
+The dialog prints everything in one go:
+- **Range reports**: one per session, in the order of the list.
+- **Ammo range reports**: one per load fired in those sessions. A load shot in several sessions prints once.
+
+![Screenshot: Print Reports dialog for several sessions](./images/range-log-batch-print.png)
+
+Untick either kind in the **Include** row to leave it out; the app remembers what you picked. The **Units**, **Highlight**, **Velocity**, **Target photos** and **Binder** options apply to every report. Ammo range reports include the sections you last picked in the Ammo Range Report. Each report starts on a new page and keeps its own page numbers. With **Double-sided** binder printing, each report starts on the front of a sheet, with a blank back added when needed. That way you can take any report out of the binder on its own.
 
 ### 6.3 Starring Sessions
 
@@ -1156,6 +1176,39 @@ The panel has two sections:
 The load with the best (smallest) group **for its caliber** gets the same gold bullseye, so your standout recipe in each caliber is easy to spot. The cards also help during load development: you can see which recipes group best or hold the most consistent velocity.
 
 ---
+
+### 6.5 Field Sheet
+
+The **Field Sheet** is a page to print and take to the range. You fill it in by hand while you shoot, then log the session from it. It is laid out like the range report, so the numbers go back into the app in the same order.
+
+Click **Field Sheet** in the Range Log header. Or, right after pressing a lot, click the lot's **Print** button in the Journal and pick **Field Sheet**: the sheet opens with that lot already added. On the left, fill in what you already know. Anything left empty prints as a line to write on.
+- **Session**: date, distance and range.
+- **Firearm**: pick one from the Firearms tab, or **None** for blank lines. Its caliber, barrel, twist, optic, zero and turrets fill in. Change any of them for the day; a changed value prints with ✱. **Changes for this session** is for notes such as *suppressor on*.
+- **Ammo**: add a Journal lot, a load from My Ammo, or **Blank ammo**. The recipe fills in as pressed. Change any value for the day, and it prints with ✱. **Shots** sets how many rows its shot log has, 10 at most (10 to start). Use the arrows to reorder.
+
+![Screenshot: Field Sheet dialog with form and preview](./images/field-sheet-dialog.png)
+
+The top of the sheet is your plan; below it is what you note at the range.
+
+**The plan**
+- **Session**: date, time, range, distance, position or rest, and shooter.
+- **Firearm**: its details and the round count.
+- **Ammo**: each ammo's name, lot and recipe.
+
+**Range Data**, one card per ammo, headed by the ammo's name (a blank ammo's card is numbered to match its line in the plan, e.g. *Range Data · Ammo 2*):
+- Boxes for average velocity, SD, ES and group.
+- **Barrel & Sights**: cold bore and fouling shots, elevation and windage dialled.
+- **Pressure signs** to tick: flat or cratered primer, ejector mark, heavy bolt lift, sticky extraction, split case.
+- A **grid** to mark the impacts as you shoot. The + in the middle is the aim point; write each shot's number at its hole. Pick what one square stands for with **Grid square** (½ in, 1 in or 1 MOA; in metric 1 cm, 2 cm or ½ MIL).
+- A **shot log** beside the grid: shot number, velocity, your call and notes, with Avg, SD and ES rows below.
+
+With one ammo, the whole sheet fits on one page, shrunk a little if needed. With more, each ammo card gets its own page at full size. After the last one:
+- **Conditions**: temperature, humidity, pressure, altitude, wind, gusts and light. A small clock face lets you draw where the wind comes from; 12 o'clock is the target.
+- Lines for **Notes**.
+
+![Screenshot: a printed Field Sheet](./images/field-sheet-printed.png)
+
+With no ammo picked, the sheet has one blank ammo card. **Copies** prints up to 5 copies of the sheet, each starting on a new page, so you have spares for a long day. With **Double-sided** binder printing, the copies run back to back with no blank pages between them. The preview shows the pages as they print, and the **Units** and **Binder** switches work as in the other reports.
 
 ## 7. Targets
 
@@ -1237,6 +1290,10 @@ Choose **+ Impact** in the toolbar, then click each bullet hole. Each click plac
 
 To move a marker, drag it. The statistics update when you let go. Dragging doesn't work while the Pan tool is on, because it moves the image instead.
 
+![Screenshot: magnified view while dragging a shot marker](./images/targets-loupe.png)
+
+While you drag a marker, a reference point or the aim point, a magnified view appears in a top corner of the target. It shows the photo around the point, three shot radii each side, with a crosshair and the shot's ring. Use it to centre the marker on the hole. It moves to the other corner when you drag near it.
+
 To remove a marker, right-click it or tap it with two fingers on a trackpad. You can also click it to select it, then press **Delete** or **Backspace**.
 
 **Placing shots automatically**
@@ -1295,10 +1352,17 @@ A table in the bottom-right corner of the image shows the key numbers too. It li
 
 To move the table, drag it. Its corners turn orange when you hover over it. Each target keeps its own spot, so you can place it clear of the group. Click **Save** to keep the new spot. Prints use the same spot. On paper the table is white with dark text, and a little larger, so it stays readable when the photo is shrunk to fit the report. Its corners are rounded on screen and on paper.
 
-Flyers are marked with a red triangle around the shot.
+Flyers are marked with a red triangle around the shot. On the **All** view of a target with groups, each group marks its own flyers.
+
+**Exclude flyers.** Each target leaves its flyers out of every statistic. It's on by default; turn off **Exclude flyers (>2σ)** under the shot count to count every shot for that target, then click **Save**.
+- The setting belongs to the target. Everywhere that target is measured follows it: its views, its report, the range report, the Performance tab and the ammo Data Sheet.
+- A saved aggregate has its own switch, on by default, for its combined group.
+- Flyers are found once, on the whole group. Shots that look like flyers after that stay in.
+- The header shows how many were left out, for example *18 shots · 4 flyers left out*.
+- Left-out flyers stay on the target, faded, in their group's colour.
+- The group size a target saves to its Range Log lot follows the target's setting. A group size you typed in the Range Log yourself is never changed.
 
 With 5 or more shots, a light blue **2σ ellipse** appears around the group. Like the 2σ circle, it should hold about 86% of future shots. Unlike the circle, it follows the shape of the group. A long, tilted ellipse means the shots string along that line. The table shows its long and short sizes.
-
 
 ![Screenshot: Target canvas with the stats table and a flyer marked by a red triangle](./images/targets-canvas-stats-table.png)
 
@@ -1386,6 +1450,8 @@ When a target has **two or more groups**, view tabs appear above the Statistics 
 
 **Aggregate** is handy when you've fired several loads at the same aiming point: it removes the offset between loads and shows only how tight each one is.
 
+In the Aggregate view, flyers are found on all the groups stacked together and marked with a red triangle.
+
 **Group comparison table**
 Above the tabs, a small table lists every group side by side: shots, extreme spread, mean radius, and windage and elevation offset. It's the quickest way to compare several charges on the same target. Click a row to open that group. A group needs at least two shots to appear.
 
@@ -1398,7 +1464,7 @@ In the **Configuration** sidebar, the **Linked session** field (under **Range se
 Once linked:
 - An arrow button next to the session takes you to it in the Range Log.
 - The session's ammo, charge, and date show under the field, as in the list.
-- The linked lot's **CBTO** (or **COAL** when no CBTO is recorded) appears below the session, and on the printed target.
+- The linked lot's **CBTO** (or **COAL** when no CBTO is recorded) appears below the session, and in the printed target's Lot ammo.
 - In the Range Log, the linked session gets a **target icon**. Click it to come back here.
 - **Printing** the linked range session adds this target's image and key statistics automatically (see [Section 7.1.8](#718-printing-a-target) and [Section 6.2](#62-managing-range-sessions)).
 
@@ -1406,19 +1472,19 @@ Once linked:
 
 #### 7.1.8 Printing a Target
 
-Click **Print** in the target toolbar to open the **Target Report**. It's in the same style as the range report and the ammo data sheet, and the dialog shows it exactly as it prints, on one page.
+Click **Print** in the target toolbar to open the **Target Report**. It's in the same style as the range report and the ammo data sheet, and the dialog shows it exactly as it prints, on one page. The **Binder** switch adds room for punched holes (see [6.2](#62-managing-range-sessions)).
 
 The report includes:
 - The target name, date, distance, shot count and the view label (group name or "All Groups"), with your notes.
 - A strip with the extreme spread and mean radius, plus the average velocity and velocity SD when the target is linked to a range session.
-- **Lot ammo**, when the target is linked to a lot: the recipe with ✱ next to values changed for this lot, when the lot was pressed, its size, the rounds fired, and the range, Journal and load notes.
+- **Lot ammo**, when the target is linked to a lot: the load, the recipe with ✱ next to values changed for this lot, the lot number, when the lot was pressed, its size, the rounds fired, and the range, Journal and load notes.
 - **Velocity**, when the lot has a shot string: each shot in order, or the spread of speeds, with the speeds listed below.
 - The marked-up target: impact circles, shot numbers, the stats table on the photo, and the group overlays.
 - Where the group hit, e.g. *Center hit 0.98 in low, 0.11 in left of aim*, plus flyers and vertical stringing.
-- The target's details, and the linked range session: firearm, session date, load, lot and its CBTO (or COAL).
+- Beside the target, the **Range session** (firearm and session date) and **Velocity details**: the number of shots, the slowest and fastest shot, the median, and the CV (the SD as a share of the average). Below them, the bullet diameter.
 - The full statistics in four columns: group geometry, point of impact, dispersion and probabilistic.
 
-At the top of the dialog, **Highlight** picks whether the length or the angle leads (e.g. inches or MOA). **Velocity** switches between **Per shot** and **Distribution**. The app remembers both choices. **Image opacity** fades the photo so the markings stand out.
+At the top of the dialog, **Highlight** picks whether the length or the angle leads (e.g. inches or MOA). **Velocity** switches between **Per shot** and **Distribution**. The app remembers both choices. In the **Photo** row below, **Opacity** fades the photo so the markings stand out.
 
 With several groups, the active view (All, one group, or Aggregate) is what gets printed.
 
@@ -1436,7 +1502,7 @@ The **Aggregate View** (Section 7.1.6) combines groups on one target. To combine
 Click **+ Aggregate** above the target list, name it, and pick two or more targets that each have at least one group. Aggregates are listed in their own section above your targets.
 
 **Viewing an aggregate**
-An aggregate opens read-only. Every included group is placed on a blank canvas, each centred on itself (like the single-target Aggregate view) and coloured by group, with combined statistics and a scale ruler. Photos aren't shown, only the shots.
+An aggregate opens read-only. Every included group is placed on a blank canvas, each centred on itself (like the single-target Aggregate view) and coloured by group, with combined statistics and a scale ruler. Photos aren't shown, only the shots. Flyers of the combined group are marked with a red triangle.
 
 You can change two things here:
 - **Included Groups**: a checklist of every group in the aggregated targets. Untick a group to leave it out; at least one must stay. Your choice is saved.
@@ -1468,17 +1534,17 @@ Click **New Target Sheet** to open the designer. It has two panels:
 
 #### 7.2.1 Creating a Target Sheet
 
-Click **New Target Sheet** in the page header to open the designer with a blank sheet.
+Click **New Target Sheet** in the page header to open the designer with a blank sheet. Below the **Name**, the settings are grouped: **Page**, **Shape & Rings**, **Target Size & Grid**, and **Annotations**.
 
 | Field | Description |
 |-------|-------------|
 | **Name** | A name for the sheet, e.g. *100 yd Load Workup* or *50 yd Pistol*. Shown on the sheet card. |
-| **Page Size** | Letter, A4, or Legal. |
+| **Page Size** | Letter, A4, or Legal. A new sheet starts on the **Paper Size** in Settings; change it here for this sheet. |
 | **Orientation** | Portrait or Landscape. |
 | **Columns × Rows** | Number of targets across and down the page (1–4 each). A 2 × 3 layout prints 6 targets per page. |
 | **Shape** | Target shape: Circle, Square, or Diamond. |
-| **Annotation: Load / Gun** | Two toggles: **Load** prints the load details (lot, components, shots) and **Gun** prints the firearm, distance, and result fields. Turn off both to print a bare target. |
-| **Annotation position** | Inside the rings, or below the target. |
+| **Annotations: Load / Gun** | Two toggles: **Load** prints the load details (lot, components, shots) and **Gun** prints the firearm, distance, and result fields. Turn off both to print a bare target. |
+| **Annotations: Position** | Inside the rings, or below the target. |
 
 Click **Save Sheet** to save or **Cancel** to discard. The **Print** button in the designer header opens the print dialog.
 
@@ -1506,6 +1572,10 @@ The preview on the right updates as you go.
 **Layout**
 
 Columns and rows set how many targets fit on a page. Use a dense layout (e.g. 3 × 4 = 12 targets) for small pistol targets or load-development series, or 1 × 1 for a single large rifle target.
+
+**Page size**
+
+A new sheet starts on the **Paper Size** in Settings. Each sheet keeps its own page size, so you can pick Letter, A4 or Legal for it in the **Page** section.
 
 **Grid overlay**
 
@@ -1662,7 +1732,7 @@ Each line ends with three buttons:
 
 ### Printing the report
 
-Click **Print Report** at the top of the tab. A preview opens, in the same style as the other reports. Check it, then click **Print Report** again.
+Click **Print Report** at the top of the tab. A preview opens, in the same style as the other reports. Check it, then click **Print Report** again. The **Binder** switch adds room for punched holes (see [6.2](#62-managing-range-sessions)).
 
 The report prints what you see:
 - Only the loads that match your filters, listed as chips at the top
@@ -1811,7 +1881,8 @@ The top right of the header has an **About** button and a **Settings** button.
 - **Follow System Theme**: matches your device's light or dark mode, and switches as soon as the device does
 - **Caliber Color Edge**: shows the caliber color as a thin line on the left edge of My Ammo and My Components cards. On by default
 - **Currency Symbol**: changes the currency shown across cards, tables, and analysis views
-- **Cost Per Round Decimals**: controls how many decimal places are shown for per-round costs
+- **Decimal Places**: how many decimal places are shown for per-round costs and for powder and shot stock. The app keeps the full value and only rounds what you see. Box totals always show two decimals
+- **Paper Size**: **Letter** or **A4**, the paper printed reports are laid out for, and the page new target sheets start on. The binder holes follow it: 3 holes 4.25 in apart, centred on the sheet
 
 ![Screenshot: Settings showing the configuration of the application](./images/app-settings.png)
 
