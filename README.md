@@ -912,7 +912,10 @@ Component lots only fill in automatically for new entries. Older entries stay bl
 
 
 **Starting lot number**  
-At the top of the summary panel (when expanded) you can set the **Starting lot #**. The next lot number is always the first unused number at or above it. To start a new series at 100, for example, set it to 100. Lot numbers never repeat: if a number is taken, the next free one is used. Use it to continue a numbering you kept elsewhere, or to start a new series for a new project or caliber.
+<!-- NEW IMAGE: journal-next-lot.png; the Reloading Logs header with the Next lot chip, and its edit mode (Number lots from, Save, Cancel) (2.20.1). -->
+![Screenshot: Next lot chip in the Reloading Logs header, and its edit mode](./images/journal-next-lot.png)
+
+The **Reloading Logs** header shows **Next lot #N** with a pencil, next to the title. Click it to set where numbering starts. The next lot number is always the first unused number at or above it. To start a new series at 100, for example, set it to 100. Lot numbers never repeat: if a number is taken, the next free one is used. Use it to continue a numbering you kept elsewhere, or to start a new series for a new project or caliber.
 
 ### 5.2 Managing Journal Entries
 
@@ -979,7 +982,11 @@ Click **📦 Archive** to move a lot out of the active list without deleting it.
 
 Use the **Search** box to filter entries by lot number, date, load name, caliber, brass, notes, or component lot. For example, search a primer lot code to list every batch pressed with it.
 
-When your journal holds more than one caliber, a **caliber filter** appears next to the search box. Pick a caliber to show only its lots, or **All calibers** to clear it. It works with search and the starred, depleted, and archived filters, and **Select all** for batch printing only picks the entries shown.
+<!-- NEW IMAGE: journal-caliber-chips.png; the caliber chips in the Reloading Logs header, two calibers active (2.20.1). 
+![Screenshot: caliber chips in the Reloading Logs header with two calibers selected](./images/journal-caliber-chips.png)
+-->
+
+When your journal holds more than one caliber, **caliber chips** appear in the **Reloading Logs** header, after **Next lot**. Each chip shows how many lots it has. Click a chip to show only its lots. Click more chips to add calibers. Click an active chip again to remove it, or **All** to show every caliber. With more than 6 calibers, a dropdown takes the place of the chips. Tick the calibers you want in it. It works with search and the starred, depleted, and archived filters, and **Select all** for batch printing only picks the entries shown.
 
 **On phones and tablets**
 On narrow screens, each entry stacks its lot, date, load, quantity, remaining rounds, and notes, with the action buttons alongside. Charge, COAL/CBTO, brass, and fired count are hidden; open the entry to see them.
@@ -1011,9 +1018,15 @@ To print several labels at once, tick the checkbox at the start of each journal 
 
 The **summary panel** on the right of the Journal tab shows:
 
+- **Pressed Over Time**: two small charts of the rounds and the cost you've pressed, added up over time. Rounds are on top and cost below, on the same dates. Hover over a point to see the date, its lots, what was pressed that day and the totals so far. Click a point to scroll the list to that lot; it's highlighted for a moment. If your filters hide the lot, the list shows just that lot. Click the enlarge button for a bigger view with a key. If you don't track costs, only the rounds chart is shown. The chart appears once you have two or more lots.
+
 - **Rounds by Load**: total rounds produced for each reload, sorted by volume
+- **In hand**: under each load, the rounds you still have: pressed minus fired in the Range Log. Archived lots are left out.
 - **Total cost per load**: rounds multiplied by the cost per round for that load
+- **Rounds in Hand**: the in-hand rounds of every load added up
 - **Grand total rounds** and **grand total cost** across all entries
+
+![Screenshot: Pressed Over Time chart in the Journal summary panel, with a tooltip](./images/journal-pressed-over-time.png)
 
 These totals update as you add entries. Each lot is costed at its locked-in rate (see [5.2](#52-managing-journal-entries)).
 
@@ -1083,7 +1096,7 @@ The **Imperial / Metric** toggle in the page header switches how velocity, group
 
 ### 6.2 Managing Range Sessions
 
-Sessions are listed newest first. The search, the starred filter and the firearm or load you pick in the statistics stay set when you switch tabs. They clear when you clear them, or when the app restarts. Each lot chip in the row shows the average speed and group. A lot with a shot string also shows a tiny line of its shots before the speed; hover over the chip to see how many shots. Click a chip to open its ammo's **Data Sheet**; **Show in My Ammo** takes you to it in My Ammo. Click a row to open its **range report** (see below). The report shows every lot in full: its ammo, velocity, shot string and target.
+Sessions are listed newest first. The search, the starred filter and the firearm or load you pick in the statistics stay set when you switch tabs. They clear when you clear them, or when the app restarts. Each lot chip in the row shows the average speed, its SD when there is one, and the group size after a **Ø**. A lot with a shot string also shows a tiny line of its shots before the speed; hover over the chip to see how many shots. Click a chip to open its ammo's **Data Sheet**; **Show in My Ammo** takes you to it in My Ammo. Click a row to open its **range report** (see below). The report shows every lot in full: its ammo, velocity, shot string and target.
 
 **Best group marking**: for each firearm, the lot with the smallest group gets a small gold bullseye on its lot badge. It moves automatically when you log a better group.
 
@@ -1674,7 +1687,7 @@ Filters combine. Each one narrows the list.
 | **Caliber** | Only loads of that caliber |
 | **Firearm** | Only lots shot with that firearm |
 | **All / Reloads / Factory** | Reloads, factory ammo, or both |
-| **Select loads** | Tick the loads to compare just those. The list stays open, so you can tick several in a row, and the search narrows it. Click a ticked load to untick it. Each picked load shows as a chip on the line below; click × to remove it |
+| **Select loads** | Tick the loads to compare just those. The list stays open, so you can tick several in a row, and the search narrows it. Ticked loads are listed first when you open it. Click a ticked load to untick it. Each picked load shows as a chip on the line below; click × to remove it |
 
 **Clear filters** resets them all. A filter only offers choices that still have results. Your filters stay while the app is open, even when you open a target and come back. They are cleared when the app starts.
 
