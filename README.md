@@ -1,4 +1,4 @@
-# Reloading Tracker 2.20.1: User Guide
+# Reloading Tracker 2.21.1: User Guide
 
 Reloading Tracker is your complete bench-to-range companion. It starts as a production log: define your loads, record every pressing session with a unique lot number, and print a label for every box on your shelf.
 
@@ -7,7 +7,7 @@ It grows with you from there. Keep one inventory of your components. Work up new
 If you also care about costs, the app covers that too. Compare your reloads with factory ammunition, track how close you are to paying off your equipment, and see a side-by-side cost breakdown for any mix of loads. This part is optional; plenty of reloaders just want the log and the data.
 
 
-> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.20.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
+> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.21.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
 
 
 Want to try it out first?
@@ -244,6 +244,7 @@ Click **Add Ammo** in the top-right corner, or the **+** button in the **Reloads
 
 **Bullets / Projectiles**
 - Bullet description, weight, diameter, caliber, price, and quantity (default 100).
+- The diameter is a number with an **in / mm** unit. Switching the unit converts the value. Picking a caliber fills in its usual diameter. Change it to match your bullet.
 
 **Brass / Cases**
 - Brass description, price, quantity, and how many times each case will be reloaded before replacement. The cost per round is divided by this reuse count.
@@ -316,7 +317,7 @@ Click the **⌄** chevron at the right of the stock line to expand a card and se
 
 **Finding ammo**
 
-Use the **Search** box to filter by name, caliber, type, or component name. The words you typed are highlighted on the cards and in the table.
+Use the **Search** box to filter by name, caliber, type, or component name. Type several words to narrow it down; a load shows when it has them all. A number matches a whole number, so *124* doesn't find *1240*. The words you typed are highlighted on the cards and in the table.
 
 The row under the page title holds the count and the **filter chips**. Click a chip to turn it on; click it again to turn it off. Each chip shows how many loads it matches.
 
@@ -380,7 +381,7 @@ Click the ammo's name on its card or table row to open its **Data Sheet**. You c
 - **Velocity & group by charge**, for a reload without a workup that you've fired at two or more charges: the same chart as the Charge Workup panel, from your Range Log lots.
 - **Range sessions**, a **By lot** table and **Journal lots**, when printed from the Range Log statistics. With range sessions, the sheet is titled **Ammo Range Report**; opened elsewhere it's the **Ammo Datasheet**.
 
-The options sit in two rows. The first sets how the sheet reads: **Units** (Imperial or Metric, for velocity, groups and distances), **Highlight** (inches or MOA first, mm/cm or MIL in metric, shown when there's a group) and **Binder**. The second, **Include**, picks what it shows: **Range sessions**, **By lot**, **Journal lots** and **Photos**. Range sessions, By lot and Journal lots start off, so the report stays short; tick them to add them. **Units** starts at your Settings choice. The app remembers all these choices for next time. A long sheet shrinks to fit one page when printed.
+The options sit above the preview, as in the range report. The top row sets how the sheet reads: **Units** (Imperial or Metric, for velocity, groups and distances), **Highlight** (inches or MOA first, mm/cm or MIL in metric, shown when there's a group) and **Binder**. **Include**, below, picks what it shows: **Range sessions**, **By lot**, **Journal lots** and **Photos**. Range sessions, By lot and Journal lots start off, so the report stays short; tick them to add them. **Units** starts at your Settings choice. The app remembers all these choices for next time. A long sheet shrinks to fit one page when printed.
 
 ![Screenshot: Printed load data sheet showing the reload component photo strip in the Components section](./images/datasheet-component-photos.png)
 
@@ -483,7 +484,7 @@ Once at least two steps have results in the Range Log, a chart appears below the
 - **Avg fps** (grey line, left axis): average velocity per charge. The axis fits the readings.
 - **Lot fps** (pale grey dots): the velocity of each lot.
 - **Best group** (blue line, right axis): the best group at each charge. Lower is tighter.
-- **Lot group** (pale blue dots): each lot's group size.
+- **Lot group** (pale blue dots): each lot's group size. A lot with several targets gets one dot per target.
 - A dashed line marks the load's **current** charge.
 
 On the printed data sheet, dashed lines show the slowest and fastest shot at each charge, with the band between them shaded. A charge on its own shows them as a small range bar. They need a shot string. Charges sit on a true scale, so uneven gaps show. A charge needs a velocity in the Range Log to show on the speed line; with no velocities at all, only the group line is drawn. Hover over a point to see its value, or over a dot to see which lot it belongs to. The printed data sheet uses the same chart.
@@ -886,7 +887,6 @@ The **Journal** tab is the heart of the app. Each time you sit down at the press
 
 ![Screenshot: Journal tab showing the session list, add row at the bottom, and the summary panel](./images/journal-overview.png)
 
-
 ### 5.1 Logging a Session
 
 Click **Log Entry** at the top right of the entries card. Fill in:
@@ -912,7 +912,7 @@ Component lots only fill in automatically for new entries. Older entries stay bl
 
 
 **Starting lot number**  
-<!-- NEW IMAGE: journal-next-lot.png; the Reloading Logs header with the Next lot chip, and its edit mode (Number lots from, Save, Cancel) (2.20.1). -->
+
 ![Screenshot: Next lot chip in the Reloading Logs header, and its edit mode](./images/journal-next-lot.png)
 
 The **Reloading Logs** header shows **Next lot #N** with a pencil, next to the title. Click it to set where numbering starts. The next lot number is always the first unused number at or above it. To start a new series at 100, for example, set it to 100. Lot numbers never repeat: if a number is taken, the next free one is used. Use it to continue a numbering you kept elsewhere, or to start a new series for a new project or caliber.
@@ -980,11 +980,9 @@ Depleted lots are shown by default. Click the **depleted filter** button in the 
 **Archiving and restoring entries**
 Click **📦 Archive** to move a lot out of the active list without deleting it. Archived entries stay in your history and still count in the Journal statistics, but their unfired rounds no longer count toward the load's stock in My Ammo. When any entries are archived, the page description ends with an **"N archived hidden"** link. Click it (or the archive filter button in the header) to show them, and click **hide archived** to hide them again. Archived rows are dimmed and tagged **Archived**. Click **Restore** on a row to make it active again.
 
-Use the **Search** box to filter entries by lot number, date, load name, caliber, brass, notes, or component lot. For example, search a primer lot code to list every batch pressed with it.
+Use the **Search** box to find entries by any of their fields: lot number, date, rounds, notes, component lots, and the load's name, caliber and components. Type one or more words, in any order. An entry shows when it holds every word, for example *n320 124* or *lot 108*. A number matches a whole number, so *108* finds lot 108 but not 1081. Dates work as typed or written out, such as *2026-12-20* or *december 2026*. For example, search a primer lot code to list every batch pressed with it.
 
-<!-- NEW IMAGE: journal-caliber-chips.png; the caliber chips in the Reloading Logs header, two calibers active (2.20.1). 
 ![Screenshot: caliber chips in the Reloading Logs header with two calibers selected](./images/journal-caliber-chips.png)
--->
 
 When your journal holds more than one caliber, **caliber chips** appear in the **Reloading Logs** header, after **Next lot**. Each chip shows how many lots it has. Click a chip to show only its lots. Click more chips to add calibers. Click an active chip again to remove it, or **All** to show every caliber. With more than 6 calibers, a dropdown takes the place of the chips. Tick the calibers you want in it. It works with search and the starred, depleted, and archived filters, and **Select all** for batch printing only picks the entries shown.
 
@@ -1016,9 +1014,9 @@ To print several labels at once, tick the checkbox at the start of each journal 
 
 ### 5.4 Journal Statistics
 
-The **summary panel** on the right of the Journal tab shows:
+The **summary panel** on the right of the Journal tab sums up the lots in view. It follows the search, the caliber chips and the starred, depleted and archived filters. Clear them to see every lot. It shows:
 
-- **Pressed Over Time**: two small charts of the rounds and the cost you've pressed, added up over time. Rounds are on top and cost below, on the same dates. Hover over a point to see the date, its lots, what was pressed that day and the totals so far. Click a point to scroll the list to that lot; it's highlighted for a moment. If your filters hide the lot, the list shows just that lot. Click the enlarge button for a bigger view with a key. If you don't track costs, only the rounds chart is shown. The chart appears once you have two or more lots.
+- **Pressed Over Time**: two small charts of the rounds and the cost you've pressed, added up over time. Rounds are on top and cost below, on the same dates. Hover over a point to see the date, its lots, what was pressed that day and the totals so far. Click a point to scroll the list to that lot; it's highlighted for a moment. If your filters hide the lot, the list shows just that lot. Click the enlarge button for a bigger view with a key. If you don't track costs, only the rounds chart is shown. The chart appears once two or more lots are in view.
 
 - **Rounds by Load**: total rounds produced for each reload, sorted by volume
 - **In hand**: under each load, the rounds you still have: pressed minus fired in the Range Log. Archived lots are left out.
@@ -1027,6 +1025,8 @@ The **summary panel** on the right of the Journal tab shows:
 - **Grand total rounds** and **grand total cost** across all entries
 
 ![Screenshot: Pressed Over Time chart in the Journal summary panel, with a tooltip](./images/journal-pressed-over-time.png)
+
+![Screenshot: Journal with a search typed and the summary panel showing only the lots in view](./images/journal-summary-filtered.png)
 
 These totals update as you add entries. Each lot is costed at its locked-in rate (see [5.2](#52-managing-journal-entries)).
 
@@ -1074,14 +1074,30 @@ For every lot you can also record how it performed:
 | **Shots** | Number of shots in the group |
 | **Cold bore** | Cold bore rounds fired |
 | **Fouling** | Fouling shots fired before recording |
-| **Shot string** | Optional. Each shot's velocity from your chronograph, separated by commas or spaces, e.g. *2810, 2815, 2798*. Or click **Import CSV** to load a Garmin Xero export. See below. |
+| **Shot string** | Optional. Each shot's velocity from your chronograph, separated by commas or spaces, e.g. *2810, 2815, 2798*. Or import it from a Garmin Xero. See below. |
 | **Notes** | Per-lot observations |
 
 **Entering a shot string**
 Paste the shot string from your chronograph and the app works out **Avg fps**, **ES**, and **SD** for you. Those three fields are then locked so they always match the shots. SD is worked out over all the shots (population SD), the same way the Garmin Xero does. Sessions saved before 2.18.3 keep their SD until you edit them. Clear the shot string to type the numbers yourself. The shots are saved with the session. The session's range report shows them as a chart with the average and spread.
 
 **Importing from a Garmin Xero**
-Export the session from the Garmin Xero app as a CSV. Then click **Import CSV** next to the shot string and pick the file. The speed of every shot fills the shot string. Speeds are converted to fps or m/s to match your unit setting. Importing adds the shots after the ones already in the field, so you can import several files for one lot. If every shot in the file is already there, nothing is added and a note says so. If the file has no shot table, a message says so and the field is left as it was.
+Plug the Garmin Xero into your computer with its USB cable. It shows up as a drive named **GARMIN**.
+
+- **Desktop app**: an **Import from Xero** button appears next to the shot string as soon as the Xero is connected.
+- **Chrome or Edge**: click **Import from Xero**. The first time, pick the **GARMIN** drive. The browser remembers it, so later it only asks for permission.
+
+![Screenshot: Import from Garmin Xero when chrono plugged into computer](./images/range-log-import-option.png)
+
+A list of the sessions on the Xero opens. Each one shows its date, shot count, Avg, ES, SD, Min and Max. A thin chart below shows the shots in the order fired. The dashed line is the average and the dotted lines are one SD either side. The slowest shot is red and the fastest is green. Sessions from the range session's date are listed first. Tick one or more sessions, then click **Import**. The button shows how many sessions and shots you picked. Their shots fill the shot string, oldest session first. The app only reads the Xero; it never changes it.
+
+A session whose shots are already in the app says where under its date: the date, firearm and lot of that range session. The app finds it from the shots themselves, so it works for sessions imported from a CSV too. It still finds it if you deleted a few shots afterwards, up to one in five.
+
+- **Already in this range session**: a green **In this session** pill, and the session is ticked. The list opens on the first one in the lot row you clicked Import on, or else the first in this range session. Untick it and click the button to take its shots out of the shot string. Other shots in the field stay. If no shots are left, Avg, ES and SD are cleared too.
+- **In another range session**: an orange **Imported** pill, a dashed border and a grey check. The session is faded and can't be ticked, so its shots aren't added twice. To change it, open that range session.
+
+![Screenshot: Import from Xero dialog with shot charts and the In this session and Imported pills](./images/range-log-xero-import.png)
+
+Without a connected Xero, or in another browser, use a CSV instead. Export the session from the Garmin Xero app as a CSV. Then click **Import CSV** next to the shot string and pick the file. The speed of every shot fills the shot string. Speeds are converted to fps or m/s to match your unit setting. Importing adds the shots after the ones already in the field, so you can import several sessions for one lot. If every shot in the file is already there, nothing is added and a note says so. If the file has no shot table, a message says so and the field is left as it was.
 
 **Charting a shot string**
 Once a lot has a shot string, a **Chart** button appears next to **Import CSV**. Click it to open the chart. It plots every shot in order, with the average as a blue line, a shaded band for ±1 SD around it, and dashed lines at the minimum and maximum. Above the chart you see the shot count, Avg, Min, Max, ES and SD. Hover over a point to see that shot's speed and how far it is from the average.
@@ -1096,7 +1112,7 @@ The **Imperial / Metric** toggle in the page header switches how velocity, group
 
 ### 6.2 Managing Range Sessions
 
-Sessions are listed newest first. The search, the starred filter and the firearm or load you pick in the statistics stay set when you switch tabs. They clear when you clear them, or when the app restarts. Each lot chip in the row shows the average speed, its SD when there is one, and the group size after a **Ø**. A lot with a shot string also shows a tiny line of its shots before the speed; hover over the chip to see how many shots. Click a chip to open its ammo's **Data Sheet**; **Show in My Ammo** takes you to it in My Ammo. Click a row to open its **range report** (see below). The report shows every lot in full: its ammo, velocity, shot string and target.
+Sessions are listed newest first. The search, the starred filter and the firearm or load you pick in the statistics stay set when you switch tabs. They clear when you clear them, or when the app restarts. Each lot chip in the row shows the average speed, its SD when there is one, and the group size after a **Ø**. A lot with a shot string also shows a tiny line of its shots before the speed; hover over the chip to see how many shots. Click a chip to open its ammo's **Data Sheet**; **Show in My Ammo** takes you to it in My Ammo. Click a row to open its **range report** (see below). The report shows every lot in full: its ammo, velocity, shot string and targets. A lot with several targets shows them all, and its group is the best one.
 
 **Best group marking**: for each firearm, the lot with the smallest group gets a small gold bullseye on its lot badge. It moves automatically when you log a better group.
 
@@ -1120,10 +1136,10 @@ At the top: the firearm and its specs, the date, distance, rounds, conditions an
 - The load name, with its lot number, type (Reload or Factory) and status.
 - Average velocity, SD, ES and group size. The average shows how sure it is: *± 7.8 fps at 95%* means the true average is very likely within 7.8 fps.
 - **Lot ammo**: the recipe used for this lot, with ✱ next to values changed from the recipe. Next to it: the lot number, when the lot was pressed, its size, and the rounds fired today. Range, Journal and load notes follow.
-- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. The report prints the view you picked.
+- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. In both views, the slowest shot is red and the fastest is green, on the chart and in the list. The report prints the view you picked.
 - **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: where the group hit, the bullet diameter and target notes, and **Velocity details** (shots, slowest, fastest, median and CV) when the lot has a shot string. The full group statistics follow.
 
-The options at the top of the dialog change the report, and it prints as you set it. The first row sets how it reads; the **Include** row picks what it shows:
+The options sit in a panel above the preview, each with its name on top. How the report reads is on the left, **Binder** on the right, and **Include** on a row below. Only the preview scrolls; the options stay in view. The report prints as you set it:
 - **Units**: **Imperial** or **Metric**. It starts at the Range Log setting, and a change here becomes the Range Log setting too. It converts everything at once: velocities (fps or m/s), distances (yd or m), and groups (in or mm/cm, MOA or MIL). Targets are measured again in the chosen units, whatever units they were saved with.
 - **Highlight**: which group figure leads, the size on paper (**Inches** or **mm / cm**) or the angle (**MOA** or **MIL**). The other one follows in grey. It applies to the Group tile, the target summary and the statistics.
 - **Velocity**: **Per shot** or **Distribution**, see above.
@@ -1132,13 +1148,17 @@ The options at the top of the dialog change the report, and it prints as you set
 
 ![Screenshot: range report preview with page labels and the Binder switch](./images/range-report-preview.png)
 
+Second page when there are more targets linked to the session.
+
+![Screenshot: Range report page for the second target of a lot](./images/range-report-second-target.png)
+
 The preview shows the report as the pages it prints, each labelled *Page 1 of 3*, so you can see where pages break before choosing one- or two-sided. A report a little too long for one page is shrunk to fit it. A longer one runs over several pages at full size, and a long table breaks between rows with its header repeated. Reports are laid out for the **Paper Size** in Settings; pick the same paper in your print dialog.
 
 The app remembers your **Units**, **Highlight** and **Velocity** choices for next time. **Highlight** is shared with the other reports and the Performance tab.
 
 Offsets read as a size and a direction, e.g. *1.09 MIL low*. A long report shrinks to fit one page when printed.
 
-Use the **Search** box at the top of the page to filter sessions by firearm, date, lot number, or load name.
+Use the **Search** box at the top of the page to find sessions by any of their fields: date, firearm, distance, conditions, notes, and each lot's number, notes, velocity, group and load. It works like the Journal search: a session shows when it holds every word you typed, for example *walther n320 december*.
 
 **Printing several sessions at once**
 
@@ -1264,6 +1284,31 @@ Click the upload area in the centre (or drag an image onto it) to load your targ
 
 ![Screenshot: Target canvas area showing the upload drag-drop zone before an image is loaded](./images/targets-upload-zone.png)
 
+**Automatic scale**
+
+The app tries to set the scale for you when a photo loads:
+
+- **Calibration marks** (any camera). Print the target with **Marks** on (see [7.2.4](#724-annotations)). The app finds the marks, straightens the photo and sets the scale. This is the most accurate way.
+- **Camera distance** (iPhone only). iPhone photos store how far the camera was from the target. The app uses it for a first scale, also on photos cropped on the phone. Click **Set Scale** next to **Camera dist.** to place the reference points from it. Check it against a known size.
+
+Either way, the reference points are placed inside the visible part of the photo. Adjust them if needed.
+
+**Photo details**
+
+The **Configuration** panel shows what the photo file records: when it was taken, the camera, the camera distance, and the location and altitude. They also print on the target report. Click **Remove** next to the location to drop it from this target. To never keep locations, turn off **Save Photo Location** in Settings (see [Section 12](#12-settings--about)).
+
+**Straightening a photo**
+
+A photo taken at an angle makes round groups look oval. Click **Straighten** in the toolbar to fix it.
+
+1. Four corners appear. On a sheet with calibration marks, they sit on the marks with the right size already filled in.
+2. Otherwise, drag the corners onto a rectangle of known size, such as the sheet or a printed square, and enter its width and height.
+3. Click **Apply**.
+
+The app remembers the size you entered, so the next time you only check the corners. Click **Undo straighten** next to the image to go back to the original photo.
+
+![Screenshot: Straighten bar with the four corners on the calibration marks](./images/targets-straighten.png)
+
 **Calibrating**
 
 Before placing shots, set the scale so the statistics are in real units:
@@ -1275,6 +1320,8 @@ Before placing shots, set the scale so the statistics are in real units:
 
 To adjust a reference point, drag it. With **Ref** chosen, a click moves the closer of the two points. All statistics update whenever the calibration changes.
 
+When you type a new distance, or change the unit, the reference line grows or shrinks to match, keeping the same scale. Then drag its ends onto the feature you measured.
+
 > **Tip:** Use a printed grid square, a ring of known diameter, or any other feature you can measure. Note the measurement before the session so it's ready when you upload the photo.
 
 **Configuration panel fields**
@@ -1284,7 +1331,7 @@ The panel has four headings: **Units** (measurement system, angular unit, click 
 | Field | Description |
 |-------|-------------|
 | **Calibration reference** | The two reference points and their real-world distance |
-| **Bullet diameter** | Diameter of the bullet, in inches or mm. Used to measure ES and group size from the outer edges of the holes instead of their centres |
+| **Bullet diameter** | Diameter of the bullet, in inches or mm. Used to measure ES and group size from the outer edges of the holes instead of their centres. Switching the unit converts the value. Linking a range session or lot fills it in from the load's bullet, or else its caliber. A diameter you typed is never replaced |
 | **Shot distance** | The distance the target was shot at. Used to show MOA / MIL values |
 | **Measurement system** | Imperial (inches) or Metric (centimetres) for linear statistics |
 | **Angular unit** | MOA or MIL for angular statistics |
@@ -1323,6 +1370,7 @@ For best results, the holes should contrast with the target. Put a dark backgrou
 What to expect:
 
 - Each hole gets a numbered marker. The numbers don't show firing order.
+- Calibration marks, QR codes and printed labels are ignored.
 - Running it again won't mark the same hole twice.
 - A hole cut off by the edge of the screen is skipped, so zoom out if you want it included.
 - Shots go into the selected group. If there are no groups yet, Group 1 is created. The button is disabled on the **All** tab when you have groups, and on the **Agg.** tab.
@@ -1474,12 +1522,18 @@ Above the tabs, a small table lists every group side by side: shots, extreme spr
 
 In the **Configuration** sidebar, the **Linked session** field (under **Range session**) links this target to a range session. Click it to search your sessions by date, firearm, distance, or lot number. Each session also shows the ammo, its charge, and the date on a second line. Search matches that line too.
 
+**Automatic link.** A photo of a sheet printed with **Marks** and a journal lot is linked for you. With **QR** on, the app reads the lot from each target's QR, and picks the range session where that lot was fired. If the lot was fired more than once, it picks the session from the day the photo was taken. On a sheet with several targets, crop the photo to one target first. Without the QR label, or on sheets printed before 2.21.1, the app uses the lot the sheet holds now. Check the link, and change it if needed.
+
 Once linked:
 - An arrow button next to the session takes you to it in the Range Log.
 - The session's ammo, charge, and date show under the field, as in the list.
 - The linked lot's **CBTO** (or **COAL** when no CBTO is recorded) appears below the session, and in the printed target's Lot ammo.
 - In the Range Log, the linked session gets a **target icon**. Click it to come back here.
 - **Printing** the linked range session adds this target's image and key statistics automatically (see [Section 7.1.8](#718-printing-a-target) and [Section 6.2](#62-managing-range-sessions)).
+
+![Screenshot: Notice after loading a marked photo, linked from the code printed on the target](./images/targets-auto-link.png)
+
+Linking target to session manually.
 
 ![Screenshot: Configuration sidebar session field with a session selected and the navigate button visible](./images/targets-session-link.png)
 
@@ -1497,7 +1551,7 @@ The report includes:
 - Beside the target, the **Range session** (firearm and session date) and **Velocity details**: the number of shots, the slowest and fastest shot, the median, and the CV (the SD as a share of the average). Below them, the bullet diameter.
 - The full statistics in four columns: group geometry, point of impact, dispersion and probabilistic.
 
-At the top of the dialog, **Highlight** picks whether the length or the angle leads (e.g. inches or MOA). **Velocity** switches between **Per shot** and **Distribution**. The app remembers both choices. In the **Photo** row below, **Opacity** fades the photo so the markings stand out.
+At the top of the dialog, **Highlight** picks whether the length or the angle leads (e.g. inches or MOA). **Velocity** switches between **Per shot** and **Distribution**. The app remembers both choices. **Photo opacity**, next to them, fades the photo so the markings stand out.
 
 With several groups, the active view (All, one group, or Aggregate) is what gets printed.
 
@@ -1556,8 +1610,8 @@ Click **New Target Sheet** in the page header to open the designer with a blank 
 | **Orientation** | Portrait or Landscape. |
 | **Columns × Rows** | Number of targets across and down the page (1–4 each). A 2 × 3 layout prints 6 targets per page. |
 | **Shape** | Target shape: Circle, Square, or Diamond. |
-| **Annotations: Load / Gun** | Two toggles: **Load** prints the load details (lot, components, shots) and **Gun** prints the firearm, distance, and result fields. Turn off both to print a bare target. |
-| **Annotations: Position** | Inside the rings, or below the target. |
+| **Annotations** | Five switches: **Load**, **Gun**, **Results**, **QR** and **Marks**. See [7.2.4](#724-annotations). Turn off all of them to print a bare target. |
+| **Annotations: Position** | Inside the rings, below the target, or None. None hides every label and QR code. |
 
 Click **Save Sheet** to save or **Cancel** to discard. The **Print** button in the designer header opens the print dialog.
 
@@ -1602,8 +1656,8 @@ Each annotation has a **mode toggle**:
 
 | Mode | Fields |
 |------|--------|
-| **Handload** | **Journal Lot** (searchable dropdown from your journal entries, newest first), Firearm, Shots, Distance, Notes |
-| **Factory** | Cartridge name, Lot #, Firearm, Shots, Distance, Notes |
+| **Handload** | **Journal Lot** (searchable dropdown from your journal entries, newest first), **Load** (a short description, shown only when no lot is picked), Firearm, Shots, Distance, Notes |
+| **Factory** | **Factory Ammo** (searchable dropdown of your factory loads in My Ammo), **Cartridge** (typed, shown only when no ammo is picked), Lot #, Firearm, Shots, Distance, Notes |
 
 Firearm and Shots share a row, right above Distance and Unit.
 
@@ -1611,7 +1665,23 @@ Group size, average velocity, and SD are **not** entered here, since you won't k
 
 To move an annotation box, drag it in the preview. Its corners turn orange when you hover over it. Inside the target, it moves anywhere. Below the target, it slides left and right. Each target keeps its own spot, and the print matches. Click **Save Sheet** to keep it.
 
-The **Load** and **Gun** toggles control which part of the block prints, so you can print the gun and result fields without the load details, or the other way round. A **DATE** field to fill in prints either way. Text that's too long, like a long firearm name, is shortened with an ellipsis.
+The switches control what prints:
+
+| Switch | Prints |
+|--------|--------|
+| **Load** | The load details: lot, components and shots |
+| **Gun** | The firearm and distance |
+| **Results** | Blank **GRP**, **VEL** and **SD** fields to fill in at the range |
+| **QR** | A small label instead: the lot number and a QR code, with the distance, shots, date and notes beside it. The load details stay private. With **Results** on, the fields fit in two columns. For factory ammo, the label shows the cartridge. A reload with no Journal lot picked shows **LOAD:** instead. Type a short description in the target's **Load** field, or leave it blank to write it in at the range. With **Load** on, the QR holds it too. A long cartridge or load name gets smaller as you type, down to 3.5 mm. Past that, it ends in **…**. The QR holds the lot, plus what **Load** and **Gun** show: the powder, charge and bullet (for factory ammo, the cartridge and its lot) and the firearm. A target with no lot and no firearm has nothing to hold, so its label has no QR. On small targets the label gets more compact, so it stays within its target. |
+| **Marks** | Calibration marks in the page corners and a small code. They let Target Analysis set the scale, straighten the photo and link the range session on its own (see [7.1.2](#712-uploading-and-calibrating-the-image)). |
+
+A **DATE** field to fill in prints either way. Text that's too long, like a long firearm name, is shortened with an ellipsis.
+
+Every sheet carries the app's logo and name, small, in the bottom-left corner. Auto Place ignores them.
+
+![Screenshot: Printed target with the QR label and calibration marks](./images/target-generator-qr-label.png)
+
+**Target QR.** With **QR** on, each target's QR starts with its lot, e.g. *RT1 LOT 108*. Point your phone camera at it to see which lot and load the target is for. Reuse one sheet for every lot of a range trip: pick the lot, print, and repeat. Each print keeps its own lot.
 
 **Filling multiple targets quickly**
 
@@ -1896,6 +1966,7 @@ The top right of the header has an **About** button and a **Settings** button.
 - **Currency Symbol**: changes the currency shown across cards, tables, and analysis views
 - **Decimal Places**: how many decimal places are shown for per-round costs and for powder and shot stock. The app keeps the full value and only rounds what you see. Box totals always show two decimals
 - **Paper Size**: **Letter** or **A4**, the paper printed reports are laid out for, and the page new target sheets start on. The binder holes follow it: 3 holes 4.25 in apart, centred on the sheet
+- **Save Photo Location**: keeps the GPS location stored in target photos. Turn it off to drop the location when a photo is loaded
 
 ![Screenshot: Settings showing the configuration of the application](./images/app-settings.png)
 
@@ -1938,5 +2009,7 @@ Exports from earlier versions (`.json` files) still import. They don't include t
 - **Use From Journal for workup lots.** Range results only reach the Charge Workup chart when you log the lot with **From Journal**, not **Reload**.
 - **Already reloading before the Journal?** Enter your earlier round count as the baseline in Cost Analysis **Rounds** mode. The Journal adds to it from there.
 - **Star your best range sessions.** The starred filter gives you a shortlist of proven loads, and their Journal lots are starred too.
-- **Enter the bullet diameter on targets.** ES is then measured edge to edge, the way you'd measure with calipers.
+- **Enter the bullet diameter on targets.** ES is then measured edge to edge, the way you'd measure with calipers. Link the range session and it fills in for you.
+- **Searches stay put.** What you type in a tab's search box stays there when you switch tabs or open a dialog. It clears when you clear it or restart the app.
+- **Decimals use a point.** Every number field takes "." as the decimal point, whatever your computer's region. A "," you type turns into ".". Click the small arrows in the field, or press the up and down arrow keys, to step the value.
 - **Archive instead of deleting.** Lots, components, and firearms you no longer use can be archived. They keep their history and can be restored any time.
