@@ -1608,27 +1608,59 @@ Click **New Target Sheet** in the page header to open the designer with a blank 
 | **Name** | A name for the sheet, e.g. *100 yd Load Workup* or *50 yd Pistol*. Shown on the sheet card. |
 | **Page Size** | Letter, A4, or Legal. A new sheet starts on the **Paper Size** in Settings; change it here for this sheet. |
 | **Orientation** | Portrait or Landscape. |
-| **Columns × Rows** | Number of targets across and down the page (1–4 each). A 2 × 3 layout prints 6 targets per page. |
-| **Shape** | Target shape: Circle, Square, or Diamond. |
+| **Columns × Rows** | Number of targets across and down the page. The limit is what fits on the page at the target size, up to 10 each. A 2 × 3 layout prints 6 targets per page. |
+| **Shape** | Target shape: Circle, Square, Diamond, or a USPSA, USPSA A zone, or IPSC silhouette. A silhouette has one ring per scoring zone (A, C, D). |
 | **Annotations** | Five switches: **Load**, **Gun**, **Results**, **QR** and **Marks**. See [7.2.4](#724-annotations). Turn off all of them to print a bare target. |
 | **Annotations: Position** | Inside the rings, below the target, or None. None hides every label and QR code. |
 
 Click **Save Sheet** to save or **Cancel** to discard. The **Print** button in the designer header opens the print dialog.
 
+**Templates**
+
+Click **Templates** in the page header to start from a ready-made target. Pick one, and the designer opens with it as a new sheet. Change anything you like, then click **Save Sheet**. Click **Cancel** to go back to the templates, right where you left off, and look at another.
+
+| Group | Targets |
+|-------|---------|
+| **Rifle** | 50 m / 50 yd smallbore, 100 yd reduced 200 yd, 100 yd reduced 600 yd |
+| **Benchrest** | 22 LR score at 50 yd, out to the 3 ring (12 bulls a page), and 100 yd (6 bulls a page), with the ring sizes of the IBS rimfire rules. 22 LR practice cards in the ARA style, Unlimited (25 bulls plus sighters) and Factory (25 bulls), both in blue |
+| **Pistol** | 25 yd timed & rapid fire, 25 yd slow fire, 20 yd slow fire, 50 ft slow fire, 50 ft timed & rapid fire |
+| **Training** | Sight-in grid, dot drill, diamonds, USPSA and IPSC silhouettes at 1/3 scale, USPSA A zone at 95% (90% if it doesn't fit the page) |
+
+Match targets print at true size, with the scores in the rings. A target bigger than the page shows its centre: the outer rings stop at the target's edge. The Load, Gun, Results and QR switches work as on any sheet, so each target can carry your load, firearm and QR code.
+
+These are practice copies. They aren't valid for sanctioned matches. A full IBS match card is larger than Letter or A4, so those templates print fewer bulls a page, at true size, with no sighter bulls.
+
+The USPSA and IPSC silhouettes print in cardboard colour, with the A, C and D zone lines and letters. The USPSA A zone prints at 95% on A4. It doesn't fit on Letter at 95%, so there it prints at 90%. The template name shows the scale.
+
+![Screenshot: Printed USPSA silhouette and A zone practice targets](./images/target-generator-silhouettes.png)
+
+Target template dialog.
+
+![Screenshot: Target Templates dialog with rifle, pistol and training targets](./images/target-generator-templates.png)
+
+Target designer.
+
 ![Screenshot: Target Sheet designer, left configuration panel with sheet settings and ring controls, right panel showing real-time print preview of the target layout](./images/target-generator-designer.png)
 
 #### 7.2.2 Configuring Rings
 
-Each target has concentric scoring rings. Ring 1 is the centre; higher numbers are further out. A target has between **2** and **10** rings.
+Each target has concentric scoring rings. Ring 1 is the centre; higher numbers are further out. A target has between **2** and **12** rings.
+
+A silhouette has one ring per scoring zone instead: A, C and D. You can change their colours, but not add or remove zones. **Overall diameter** becomes **Width**, the ring step is hidden, and **Numbers** becomes **Letters**.
+
+![Screenshot: Shape and Rings settings for a USPSA silhouette](./images/target-generator-silhouette-rings.png)
 
 For each ring, configure:
 
 | Option | Description |
 |--------|-------------|
-| **Color** | Black, white, red, orange, yellow, green, blue, grey, light grey, or silver. Mix colours for high-contrast scoring zones. |
-| **Ring lines** | Turn on to draw a thin line (0.5 mm) between rings, in a colour you pick from the same palette. It separates rings of the same colour and makes scoring edges easier to read. The target's outer edge has no line. |
+| **Color** | Black, white, red, orange, yellow, green, blue, grey, light grey, silver, or cardboard. Mix colours for high-contrast scoring zones. |
+| **Ring lines** | Turn on to draw a thin line (0.5 mm) between rings, in a colour you pick from the same palette. It separates rings of the same colour and makes scoring edges easier to read. Black lines turn white inside a black area. |
+| **Outer edge** | Turn on to draw a line on the edge of the outermost ring. It works with or without ring lines and has its own colour. |
 | **Overall diameter** | The outer diameter of the outermost ring (in inches or mm). |
-| **Ring step** | The gap between ring edges, which sets how wide each scoring band is. |
+| **Ring step** | The gap between ring edges, which sets how wide each scoring band is. In mm, it shows two decimals. A template keeps its own ring sizes until you change the ring step, which spaces the rings evenly. |
+| **Numbers** | Shown for templates. Prints each ring's score on the target. On a silhouette it's called **Letters** and prints the zone letters. |
+| **Bullseye** | Marks the centre ring on any circle, square or diamond target. **X** prints an X. A centre too small for a readable X goes without. **Dot** prints a small aiming dot, like the ARA cards. It is at least 0.05 in wide. On a template, the mark replaces the centre score, with the numbers on or off. Silhouettes don't have it. |
 
 The **in / mm** dropdown switches units; all diameters convert automatically.
 
@@ -1646,11 +1678,13 @@ A new sheet starts on the **Paper Size** in Settings. Each sheet keeps its own p
 
 **Grid overlay**
 
-Turn on **Show Grid** to print a grid over each target, a handy reference for judging point of impact. Set the **grid cell size** in the same unit as the ring diameters. The **crosshair** (centre lines) has its own toggle.
+Turn on **Show Grid** to print a grid over each target, a handy reference for judging point of impact. Set the **grid cell size** in the same unit as the ring diameters. The **crosshair** (centre lines) has its own toggle. Its colour follows the outer ring: dark lines on light rings, light lines on black and dark grey rings.
+
+Targets and their labels sit centred on the page as one block, with or without **Marks**.
 
 #### 7.2.4 Annotations
 
-When **Load** or **Gun** is on, each target on the sheet gets its own annotation block. A 2 × 3 sheet has six, labelled *Target 1*, *Target 2*, and so on. Fill them in before printing so the details are already on the sheet.
+When any switch is on, each target on the sheet gets its own annotation block. Set **Position** to **None** to print plain targets: no labels, no QR codes, and no room kept for them. The switches are greyed out until you pick another position. A 2 × 3 sheet has six, labelled *Target 1*, *Target 2*, and so on. Fill them in before printing so the details are already on the sheet.
 
 Each annotation has a **mode toggle**:
 
@@ -1661,27 +1695,45 @@ Each annotation has a **mode toggle**:
 
 Firearm and Shots share a row, right above Distance and Unit.
 
+**Sheets with several targets**
+
+The date, distance, shots, firearm and notes are the same for every target, so they print once, in a strip under the targets. The designer shows them in a **Whole sheet** block. Each target keeps only its load.
+
+**Load per target** is off on new sheets. The load, its QR code and one set of results print once, in the strip, and the targets print just their rings. Turn it on when each target shoots a different load. Each target then prints its own lot, QR code and results, which suits load development.
+
+![Screenshot: Multi-target sheet with the shared strip under the targets](./images/target-generator-shared-footer.png)
+
 Group size, average velocity, and SD are **not** entered here, since you won't know them before shooting. They print as blank labelled fields (e.g. *GRP:*, *VEL:*, *SD:*) for you to fill in at the range.
 
-To move an annotation box, drag it in the preview. Its corners turn orange when you hover over it. Inside the target, it moves anywhere. Below the target, it slides left and right. Each target keeps its own spot, and the print matches. Click **Save Sheet** to keep it.
+To move an annotation box, drag it in the preview. Its corners turn orange when you hover over it. Inside the target, it moves anywhere. Below the target, it slides left and right, and down into any free space on the page. The target moves up a little to stay centred. Each target keeps its own spot, and the print matches. Click **Save Sheet** to keep it.
 
-The switches control what prints:
+![Screenshot: Annotation dragged down into the free space below the target](./images/target-generator-label-drop.png)
+
+Every label prints **DATE**, **DIST**, **SHOTS** and **NOTE**, filled in or blank to write in. The switches control the rest:
 
 | Switch | Prints |
 |--------|--------|
-| **Load** | The load details: lot, components and shots |
-| **Gun** | The firearm and distance |
+| **Load** | The load: a lot's components, a factory box's cartridge and lot, or the load name you typed |
+| **Gun** | The firearm |
 | **Results** | Blank **GRP**, **VEL** and **SD** fields to fill in at the range |
-| **QR** | A small label instead: the lot number and a QR code, with the distance, shots, date and notes beside it. The load details stay private. With **Results** on, the fields fit in two columns. For factory ammo, the label shows the cartridge. A reload with no Journal lot picked shows **LOAD:** instead. Type a short description in the target's **Load** field, or leave it blank to write it in at the range. With **Load** on, the QR holds it too. A long cartridge or load name gets smaller as you type, down to 3.5 mm. Past that, it ends in **…**. The QR holds the lot, plus what **Load** and **Gun** show: the powder, charge and bullet (for factory ammo, the cartridge and its lot) and the firearm. A target with no lot and no firearm has nothing to hold, so its label has no QR. On small targets the label gets more compact, so it stays within its target. |
+| **QR** | A small label for the field instead. It always shows the load and the gun, so **Load** and **Gun** are greyed out. The heading is the lot number, the factory cartridge, or the load name you typed. A blank **LOAD:** or **GUN:** is for writing in. The QR holds just that: the lot or load name and the firearm. A target with no lot, no load name and no firearm has no QR. A long cartridge or load name gets smaller, down to 3.5 mm, then ends in **…**. On small targets the label gets more compact, so it stays within its target. |
 | **Marks** | Calibration marks in the page corners and a small code. They let Target Analysis set the scale, straighten the photo and link the range session on its own (see [7.1.2](#712-uploading-and-calibrating-the-image)). |
 
-A **DATE** field to fill in prints either way. Text that's too long, like a long firearm name, is shortened with an ellipsis.
+Text that's too long, like a long firearm name, is shortened with an ellipsis.
 
 Every sheet carries the app's logo and name, small, in the bottom-left corner. Auto Place ignores them.
 
 ![Screenshot: Printed target with the QR label and calibration marks](./images/target-generator-qr-label.png)
 
-**Target QR.** With **QR** on, each target's QR starts with its lot, e.g. *RT1 LOT 108*. Point your phone camera at it to see which lot and load the target is for. Reuse one sheet for every lot of a range trip: pick the lot, print, and repeat. Each print keeps its own lot.
+Dense target sheet with 4 x 2 targets.
+
+![Screenshot: Dense target sheet with compact QR labels](./images/target-generator-compact-qr.png)
+
+Manual load entry without selecting it from my ammo. Each target can have its own load or apply the same load to all of them.
+
+![Screenshot: Load field for a reload with no lot, and the LOAD: label it prints](./images/target-generator-load-label.png)
+
+**Target QR.** With **QR** on, each target's QR starts with its lot, e.g. *RT1 LOT 108*. Point your phone camera at it to see which lot and firearm the target is for. Reuse one sheet for every lot of a range trip: pick the lot, print, and repeat. Each print keeps its own lot.
 
 **Filling multiple targets quickly**
 
