@@ -164,6 +164,8 @@ The tabs follow the way reloading works, from the bench to the range. The steps 
 
 ![Workflow diagram: at the bench, My Components feed My Ammo, then the Journal and Lot Label; at the range, the Range Log feeds Targets and Performance, which point back to the next load to press. Charge Workup, Firearms and Cost Tools are optional side steps.](./images/workflow.svg)
 
+Main application navigation.
+
 ![Reloading Tracker: main application and navigation tabs](./images/header-tabs.png)
 
 **Step 1: Add your components**
