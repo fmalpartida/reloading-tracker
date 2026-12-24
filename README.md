@@ -66,12 +66,12 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
 </table>
 
 
-> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.21.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
+> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-tracker/releases/tag/v2.21.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-tracker/releases).
 
 
 Want to try it out first?
 
-> **ONLINE VERSION:** A working web version of the app is live at [**Try it out**](https://fmalpartida.github.io/reloading-cost-calculator). No install needed: open it in your browser and start logging.
+> **ONLINE VERSION:** A working web version of the app is live at [**Try it out**](https://fmalpartida.github.io/reloading-tracker/). No install needed: open it in your browser and start logging.
 
 > **YOUR DATA IS PORTABLE.** The web and desktop versions use the same export file, so you can move between them without losing your loads, journal, range log, firearms, or targets. See [Import & Export](#13-import--export). *The web version stores nothing online; your data stays in your browser.*
 
