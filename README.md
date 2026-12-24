@@ -2,9 +2,68 @@
 
 Reloading Tracker is your complete bench-to-range companion. It starts as a production log: define your loads, record every pressing session with a unique lot number, and print a label for every box on your shelf.
 
+![Workflow diagram: From the bench to the range.](./images/workflow.svg)
+
 It grows with you from there. Keep one inventory of your components. Work up new loads with a charge ladder and let the range results pick the best charge. Keep a list of your firearms so every range session is tied to the right gun. Log each range trip, star your best sessions, and see how many rounds are left in each lot. Upload target photos, mark the impacts, and get group statistics right away: extreme spread, mean radius, CEP50, and windage and elevation offset. Colour-coded groups let you compare several loads on the same target.
 
 If you also care about costs, the app covers that too. Compare your reloads with factory ammunition, track how close you are to paying off your equipment, and see a side-by-side cost breakdown for any mix of loads. This part is optional; plenty of reloaders just want the log and the data.
+
+### Highlights
+
+One screen for each step of the [Recommended Workflow](#recommended-workflow), from the bench to the range:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#3-my-components"><img src="./images/highlight-components.png" alt="My Components library: powders grouped with price, stock on hand and lot for each"></a>
+      <br><sub>STEP 1</sub><br><b>My Components.</b> Add your powders, primers, bullets and brass once, with what you paid and how much you have on hand.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#4-firearms-registry"><img src="./images/highlight-firearms.png" alt="Firearms tab: firearm cards grouped by caliber with rounds fired, barrel, twist and optic"></a>
+      <br><sub>STEP 2 · OPTIONAL</sub><br><b>Firearms.</b> Keep each gun with its caliber, barrel, twist and optic, so every range session is tied to the right one.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#21-adding-a-reload-entry"><img src="./images/highlight-ammo.png" alt="Load editor: ammo information form next to a live cost-per-round preview"></a>
+      <br><sub>STEP 3</sub><br><b>My Ammo.</b> Build each load from your components. The live preview shows the cost per round as you type.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#25-charge-workup-load-development"><img src="./images/highlight-workup.png" alt="Charge Workup panel: charge ladder table with velocity and group size charted against charge"></a>
+      <br><sub>STEP 4 · OPTIONAL</sub><br><b>Charge Workup.</b> Plan a charge ladder, press it, shoot it, and let the velocity and group curves show you the best charge.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#5-reloading-journal"><img src="./images/highlight-journal.png" alt="Reloading Journal: lots with numbers, dates, loads, quantities and rounds remaining"></a>
+      <br><sub>STEP 5</sub><br><b>Journal.</b> Log every pressing session. Each lot gets its own number, and rounds remaining stay up to date as you shoot.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#53-printing-a-lot-label"><img src="./images/highlight-label.png" alt="Print Ammo Labels dialog: label preview with lot, components and charge, and an Avery sheet layout"></a>
+      <br><sub>STEP 6</sub><br><b>Lot Label.</b> Print a label for every box, filled in from the lot, so every box on your shelf traces back to it.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#61-logging-a-range-session"><img src="./images/highlight-range-log.png" alt="New Range Session form: date, firearm, distance and lots fired from the Journal with velocity and group fields"></a>
+      <br><sub>STEP 7</sub><br><b>Range Log.</b> Log the firearm, distance and lots you shot. Paste or import chronograph data and print a range report.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#71-target-analysis-sub-tab"><img src="./images/highlight-targets.png" alt="Target Analysis: two colour-coded groups marked on a target photo, with a statistics table"></a>
+      <br><sub>STEP 8 · OPTIONAL</sub><br><b>Targets.</b> Mark the impacts on a target photo and get ES, mean radius, CEP50 and offsets right away.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#8-performance"><img src="./images/highlight-performance.png" alt="Performance tab: summary tiles and every load ranked with bars for velocity, SD and group size"></a>
+      <br><sub>STEP 9 · OPTIONAL</sub><br><b>Performance.</b> Compare every load you've fired side by side, and pick the one worth pressing again.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#9-cost-analysis-break-even"><img src="./images/highlight-cost.png" alt="Break-Even Analysis: cost and savings tiles above a cumulative cost chart comparing factory ammo with reloading"></a>
+      <br><sub>STEP 10 · OPTIONAL</sub><br><b>Cost Tools.</b> See the cost per round, how much you've saved, and when reloading pays for your equipment.
+    </td>
+  </tr>
+</table>
 
 
 > **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-cost-calculator/releases/tag/v2.21.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-cost-calculator/releases).
@@ -102,6 +161,8 @@ Enjoying Reloading Tracker? New features, bug fixes, and late-night coding sessi
 ### Recommended Workflow
 
 The tabs follow the way reloading works, from the bench to the range. The steps without *(optional)* are the core. The others add detail when you want it.
+
+![Workflow diagram: at the bench, My Components feed My Ammo, then the Journal and Lot Label; at the range, the Range Log feeds Targets and Performance, which point back to the next load to press. Charge Workup, Firearms and Cost Tools are optional side steps.](./images/workflow.svg)
 
 ![Reloading Tracker: main application and navigation tabs](./images/header-tabs.png)
 
