@@ -1,6 +1,7 @@
-# Reloading Tracker 2.21.1: User Guide
+# Reloading Tracker: reloading app for handloaders
 
-Reloading Tracker is a complete bench-to-range companion for reloaders. Keep your components and loads in one place, track every pressing session, print traceable box labels, and see how those lots perform at the range.
+Reloading Tracker is a reloading app and load log for handloaders, covering everything from the bench to the range. Keep your components and loads in one place, work up charges during load development, log every pressing session, print traceable box labels, and see how those lots perform at the range, with cost per round worked out for you. It runs in your browser or as a desktop app, and can replace your reloading spreadsheet.
+
 
 ![Workflow diagram: From the bench to the range.](./images/workflow.svg)
 
@@ -19,6 +20,8 @@ The web and desktop apps use the same export format, so [import and export](#13-
 If Reloading Tracker has saved you time at the bench or helped you replace a spreadsheet, consider [buying a coffee with PayPal](https://paypal.me/pacomalpartida). It supports the new features and bug fixes that keep the app improving.
 
 [![Support via PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white)](https://paypal.me/pacomalpartida)
+
+# *User guide for version 2.21.1.*
 
 ### Highlights
 
@@ -76,8 +79,6 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
     </td>
   </tr>
 </table>
-
-
 
 
 ## ⚠️ IMPORTANT SAFETY DISCLAIMER ⚠️
