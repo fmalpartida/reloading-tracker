@@ -1,12 +1,24 @@
 # Reloading Tracker 2.21.1: User Guide
 
-Reloading Tracker is your complete bench-to-range companion. It starts as a production log: define your loads, record every pressing session with a unique lot number, and print a label for every box on your shelf.
+Reloading Tracker is a complete bench-to-range companion for reloaders. Keep your components and loads in one place, track every pressing session, print traceable box labels, and see how those lots perform at the range.
 
 ![Workflow diagram: From the bench to the range.](./images/workflow.svg)
 
-It grows with you from there. Keep one inventory of your components. Work up new loads with a charge ladder and let the range results pick the best charge. Keep a list of your firearms so every range session is tied to the right gun. Log each range trip, star your best sessions, and see how many rounds are left in each lot. Upload target photos, mark the impacts, and get group statistics right away: extreme spread, mean radius, CEP50, and windage and elevation offset. Colour-coded groups let you compare several loads on the same target.
+The workflow follows the way you work: set up components, build and develop loads, press and label lots, log range sessions and targets, then compare results to choose what to press next.
 
-If you also care about costs, the app covers that too. Compare your reloads with factory ammunition, track how close you are to paying off your equipment, and see a side-by-side cost breakdown for any mix of loads. This part is optional; plenty of reloaders just want the log and the data.
+### Try it or download it
+
+| Option | What you get |
+|--------|--------------|
+| **[Try the web app](https://fmalpartida.github.io/reloading-tracker/)** | Start immediately in your browser. No account or installation required. |
+| **[Download the latest desktop release](https://github.com/fmalpartida/reloading-tracker/releases/latest)** | Download the build for your operating system from GitHub Releases. |
+| **[Browse all releases](https://github.com/fmalpartida/reloading-tracker/releases)** | Find earlier desktop versions and their download assets. |
+
+The web and desktop apps use the same export format, so [import and export](#13-import--export) can move your loads, components, journal, range log, firearms, and targets between them. The web app stores data in your browser; it does not upload it online.
+
+If Reloading Tracker has saved you time at the bench or helped you replace a spreadsheet, consider [buying a coffee with PayPal](https://paypal.me/pacomalpartida). It supports the new features and bug fixes that keep the app improving.
+
+[![Support via PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white)](https://paypal.me/pacomalpartida)
 
 ### Highlights
 
@@ -66,18 +78,7 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
 </table>
 
 
-> **DOWNLOAD:** A desktop version is available from the releases page: [**latest version**](https://github.com/fmalpartida/reloading-tracker/releases/tag/v2.21.1). All previous versions are available [here](https://github.com/fmalpartida/reloading-tracker/releases).
 
-
-Want to try it out first?
-
-> **ONLINE VERSION:** A working web version of the app is live at [**Try it out**](https://fmalpartida.github.io/reloading-tracker/). No install needed: open it in your browser and start logging.
-
-> **YOUR DATA IS PORTABLE.** The web and desktop versions use the same export file, so you can move between them without losing your loads, journal, range log, firearms, or targets. See [Import & Export](#13-import--export). *The web version stores nothing online; your data stays in your browser.*
-
-Enjoying Reloading Tracker? New features, bug fixes, and late-night coding sessions all run on coffee. If the app has saved you time at the bench, or saved you from a spreadsheet, consider buying me one!
-
-[![Support via PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white)](https://paypal.me/pacomalpartida)
 
 ## ⚠️ IMPORTANT SAFETY DISCLAIMER ⚠️
 
