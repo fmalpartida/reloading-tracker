@@ -62,7 +62,7 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
     </td>
     <td width="50%" valign="top">
       <a href="#71-target-analysis-sub-tab"><img src="./images/highlight-targets.png" alt="Target Analysis: two colour-coded groups marked on a target photo, with a statistics table"></a>
-      <br><sub>STEP 8 · OPTIONAL</sub><br><b>Targets.</b> Mark the impacts on a target photo and get ES, mean radius, CEP50 and offsets right away.
+      <br><sub>STEP 8 · OPTIONAL</sub><br><b>Targets.</b> Mark the impacts on a target photo (or let the application do it for you) and get ES, mean radius, CEP50 and offsets right away.
     </td>
   </tr>
   <tr>
