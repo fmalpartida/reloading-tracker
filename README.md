@@ -1,27 +1,27 @@
-# Reloading Tracker: reloading app for handloaders
+# Reloading Tracker
 
-Reloading Tracker is a reloading app and load log for handloaders, covering everything from the bench to the range. Keep your components and loads in one place, work up charges during load development, log every pressing session, print traceable box labels, and see how those lots perform at the range, with cost per round worked out for you. It runs in your browser or as a desktop app, and can replace your reloading spreadsheet.
+Keep your components and loads together. Plan charge workups, log each batch with a lot number, print box labels, import chronograph readings, analyze targets, and see what each round costs.
 
 
 ![Workflow diagram: From the bench to the range.](./images/workflow.svg)
 
-The workflow follows the way you work: set up components, build and develop loads, press and label lots, log range sessions and targets, then compare results to choose what to press next.
+Use it in your browser or as a desktop app. It works as a load log and can replace your reloading spreadsheet.
 
-### Try it or download it
+### Get started
 
 | Option | What you get |
 |--------|--------------|
-| **[Try the web app](https://fmalpartida.github.io/reloading-tracker/)** | Start immediately in your browser. No account or installation required. |
-| **[Download the latest desktop release](https://github.com/fmalpartida/reloading-tracker/releases/latest)** | Download the build for your operating system from GitHub Releases. |
-| **[Browse all releases](https://github.com/fmalpartida/reloading-tracker/releases)** | Find earlier desktop versions and their download assets. |
+| **[Try it in your browser](https://fmalpartida.github.io/reloading-tracker/)** | No account or installation needed. |
+| **[Download for desktop](https://github.com/fmalpartida/reloading-tracker/releases/latest)** | Get it for Windows, macOS, or Linux from GitHub Releases. |
+| **[Browse earlier releases](https://github.com/fmalpartida/reloading-tracker/releases)** | Find older desktop versions and downloads. |
 
-The web and desktop apps use the same export format, so [import and export](#13-import--export) can move your loads, components, journal, range log, firearms, and targets between them. The web app stores data in your browser; it does not upload it online.
+Both apps use the same export format. Use [import and export](#13-import--export) to move your data between them. The web app stores data in your browser and does not upload it.
 
-If Reloading Tracker has saved you time at the bench or helped you replace a spreadsheet, consider [buying a coffee with PayPal](https://paypal.me/pacomalpartida). It supports the new features and bug fixes that keep the app improving.
+If Reloading Tracker saves you time at the bench or helps replace a spreadsheet, you can [buy us a coffee with PayPal](https://paypal.me/pacomalpartida). It supports new features and bug fixes.
 
 [![Support via PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white)](https://paypal.me/pacomalpartida)
 
-# *User guide for version 2.21.1.*
+# User guide for version 2.21.1
 
 ### Highlights
 
@@ -83,11 +83,11 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
 
 ## ⚠️ IMPORTANT SAFETY DISCLAIMER ⚠️
 
-> **WARNING: DO NOT USE THE LOAD DATA IN THIS GUIDE.**
+> **Warning: Do not use the load data in this guide.**
 >
 > Any load recipe shown in this guide (powder charges, bullet weights, COALs, or any other reloading data) is for **illustration purposes only**. These values are **not safe for use** in actual reloading.
 >
-> **Always build your loads from reliable, published reloading data** from reputable sources such as powder manufacturers, bullet manufacturers, or established reloading manuals. Never copy load data from screenshots, examples, or guides like this one.
+> Use reliable, published reloading data from powder makers, bullet makers, or established reloading manuals. Never copy load data from screenshots, examples, or guides like this one.
 >
 > Improper reloading can result in serious injury, death, or property damage.
 
@@ -160,93 +160,93 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
 
 ## 1. Overview
 
-### Recommended Workflow
+### Recommended workflow
 
-The tabs follow the way reloading works, from the bench to the range. The steps without *(optional)* are the core. The others add detail when you want it.
+The steps work together: set up components, build and develop loads, press and label lots, log range sessions and targets, then compare results to decide what to press next.
 
 ![Workflow diagram: at the bench, My Components feed My Ammo, then the Journal and Lot Label; at the range, the Range Log feeds Targets and Performance, which point back to the next load to press. Charge Workup, Firearms and Cost Tools are optional side steps.](./images/workflow.svg)
 
-Main application navigation.
+Main app navigation.
 
 ![Reloading Tracker: main application and navigation tabs](./images/header-tabs.png)
 
-**Step 1: Add your components**
+**Step 1: Add components**
 
 Open **My Components** and add the powders, primers, bullets, and brass you use. Enter what you paid for each. Add how much you have on hand if you want to track stock. See [My Components](#3-my-components).
 
-Your loads are built from these components. When a price changes, you update it here once, and every load that uses it follows.
+Your loads use these components. When a price changes, update it here once. Every linked load updates too.
 
-> **For the cost features**, enter the price before tax and add the shipping you paid. Taxes are added in My Ammo (see [Default Taxes & Fees](#24-default-taxes--fees)), so including them here would count them twice. Update the price when you buy a new batch.
+> For cost features, enter the price before tax and add the shipping you paid. Taxes are added in My Ammo (see [Default Taxes & Fees](#24-default-taxes--fees)), so adding them here would count them twice.
 
-**Step 2 (optional): Add your firearms**
+**Step 2 (optional): Add firearms**
 
-Open **Firearms** and add each gun with its caliber, barrel, and optic. See [Firearms Registry](#4-firearms-registry). You can skip this step: when you type a new firearm in the Range Log, it's added as a basic profile you can fill in later.
+Open **Firearms** and add each gun with its caliber, barrel, and optic. See [Firearms Registry](#4-firearms-registry). You can skip this step. If you type a new firearm in the Range Log, it is added with basic details that you can fill in later.
 
 **Step 3: Define your loads**
 
 In **My Ammo**, click **Add Ammo**. For a reload, pick each component from your list and enter the charge and COAL. For factory ammo, enter the box price and the rounds per box.
 
-You can type a component by hand instead of picking it. Picking is better: prices, stock, and the **Missing** badge all depend on the link.
+You can type a component instead of picking it. Picking is better: linked components update prices and stock and show the **Missing** badge.
 
-If you use Cost Analysis or Cost Comparison, add at least one factory ammo entry. It's the baseline your reloads are compared against.
+If you use Cost Analysis or Cost Comparison, add at least one factory ammo entry. It gives your reloads a cost to compare against.
 
 **Step 4 (optional): Work up a new load**
 
-To develop a new load, set its status to **In Development**. Then open the **Charge Workup** panel with the ladder icon on the load, and start a charge ladder. From there you plan the charges, log what you press, record results from the range, and promote the best charge to your load. Once the charge is settled, you can tune the seating depth with a COAL or CBTO ladder. See [Charge Workup](#25-charge-workup-load-development).
+Set the load to **In Development**, then open **Charge Workup** from the ladder icon. Plan the charges, log what you press, and record range results. When you find the best charge, promote it to the load. You can also work up COAL or CBTO after the charge is settled. See [Charge Workup](#25-charge-workup-load-development).
 
 **Step 5: Log what you press in the Journal**
 
-Each time you sit at the press, open the **Journal** and add an entry. Pick the load, then enter the date and the number of rounds. The app gives the lot its number.
+Each time you press ammo, open the **Journal** and add an entry. Pick the load, date, and number of rounds. The app gives the lot a number.
 
 Shortcut: in **My Ammo**, click **Log to Journal** (the journal icon) on a reload. The entry opens with that load already picked.
 
-If the load's components are linked, click **Deduct from stock** on the entry. It takes what you used out of My Components.
+If the load uses linked components, click **Deduct from stock** to remove what you used from My Components.
 
-Over time the Journal becomes your production history: what you made, when, and how much. It also feeds Cost Analysis.
+Over time, the Journal records what you made, when, and how much. It also feeds Cost Analysis.
 
 **Step 6: Print lot labels**
 
-Click **Print** on the journal entry. The label opens with the lot number and quantity filled in. Check it and print it. Stick it on the ammo box, so every box traces back to its lot.
+Click **Print** on the journal entry. The label opens with the lot number and quantity filled in. Print it and stick it on the ammo box.
 
 **Step 7: Log your range session**
 
-After a range trip, open the **Range Log** and add a session. Choose the firearm, the date, the distance, and the lots you shot. Each lot has its own round count, charge, COAL, and notes.
+After a range trip, open the **Range Log** and add a session. Choose the firearm, date, distance, and lots you shot. Each lot has its own round count, charge, COAL, and notes.
 
-Shortcuts: in the **Journal**, click **Log to Range Log** on a lot to log it straight away. For factory ammo, click **Log to Range Log** (the target icon) on its card in **My Ammo**.
+From the **Journal**, click **Log to Range Log** on a lot. For factory ammo, use the target icon on its card in **My Ammo**.
 
-For velocity, paste the shot string from your chronograph, or import a Garmin Xero CSV. The app works out the average, ES, and SD.
+For velocity, paste a shot string or import a Garmin Xero CSV. The app calculates average, ES, and SD.
 
-Click a session to open its range report. Star the sessions with great results, so you can find them when you choose what to reload next.
+Click a session to open its range report. Star sessions with good results so you can find them when you choose what to reload next.
 
 > **The bench-to-range loop.** The Journal tells you what you made. The Range Log tells you how each lot shot. Together they show which loads are worth pressing again.
 
 **Step 8 (optional): Analyse your targets**
 
-Open **Targets**. In **Target Analysis**, add a photo of the target, set its scale, and mark each shot. The group statistics update as you go: extreme spread, mean radius, offset from your aim point, and more. Link the target to its range session to move between the two.
+Open **Targets**. In **Target Analysis**, add a target photo, set the scale, and mark each shot. Review extreme spread, mean radius, and offset from your aim point. Link the target to its range session.
 
 Before you go, you can design and print your own target sheets in **Target Generator**.
 
 **Step 9 (optional): Find your best load**
 
-Open **Performance**. It puts every load you've fired side by side, with bars for velocity, SD, group size, and mean radius. Filter by caliber, firearm, or type, or pick the loads to compare. See [Performance](#8-performance).
+Open **Performance** to compare every load you have fired. Filter by caliber, firearm, or type, or select the loads to compare. See [Performance](#8-performance).
 
 For one load, click its name in My Ammo. Its data sheet shows its results by charge.
 
 **Step 10 (optional): Review your costs**
 
-Once you have journal entries, open **Cost Analysis** and switch to **Rounds** mode. Your journal rounds are added for you. The chart shows how close you are to break-even and how much you've saved.
+Once you have journal entries, open **Cost Analysis** and switch to **Rounds** mode. Your journal rounds are added automatically. The chart shows your break-even point and savings.
 
 Use **Cost Comparison** to see which load is cheapest, or whether a factory box would have cost less.
 
 ---
 
-Log consistently and, after a season, you'll have a full record of every lot you've pressed and how it shot.
+Log each session to keep a complete record of what you pressed and how it shot.
 
 ---
 
-### Tabs at a Glance
+### Tabs at a glance
 
-The app has eight main tabs in the bar at the top:
+The top bar has eight main tabs:
 
 | Tab | Purpose |
 |-----|---------|
@@ -259,17 +259,17 @@ The app has eight main tabs in the bar at the top:
 | **Performance** | Every load you have fired side by side, with bars for velocity SD, group size and mean radius |
 | **Cost Tools** | Two sub-tabs. **Cost Analysis**: when reloading pays off after your equipment costs. **Cost Comparison**: side-by-side costs for the loads you pick. |
 
-An **Editor** tab appears automatically whenever you are adding or editing an ammo entry.
+An **Editor** tab appears when you add or edit an ammo entry.
 
-The top bar also has **Tour**, **About**, and **Settings**. Tour walks you through the app. About shows the version, author, and license. Settings covers display preferences such as theme, currency symbol, and cost precision.
+The top bar also has **Tour**, **About**, and **Settings**. Tour walks you through the app. About shows the version, author, and license. Settings has display options such as theme, currency, and cost precision.
 
 **Customizing the tab bar**
 
-A pencil-icon **Customize Tabs** button sits to the right of the tabs. Click it to open a dialog where you can:
+A **Customize Tabs** pencil button is next to the tabs. It lets you:
 
-- **Reorder tabs** by dragging them into any position using the grip handle, or with the up and down arrows on each row
-- **Hide tabs** you do not use by unchecking them - at least one tab must always stay visible
-- **Reset to Default** to restore the original order and visibility at any time
+- Reorder tabs with their grip handles or up and down arrows.
+- Hide tabs you do not use. At least one tab must stay visible.
+- Select **Reset to Default** to restore the original order and visibility.
 
 Your tab layout is saved automatically. A tab added in an update, such as **Performance**, appears next to where it sits by default, so your own order is kept.
 
@@ -356,9 +356,9 @@ Each card leads with what sets the load apart. The header shows the name and cal
 
 A card without a photo shows a colored **caliber tag** in its place, for example *9mm* or *45 ACP*. Each caliber gets its own color, in the order your calibers first appear. Up to eight calibers never share a color. Every card also has a thin left edge in its caliber color, photo or not. To turn the edge off, use **Caliber Color Edge** in Settings.
 
-The line at the bottom shows the stock pill, when you last used the load, and the cost per round. Last used reads like *Shot 12 days ago* or *Pressed Mar 3*. It comes from your Journal and Range Log. A note shows as a short preview; hover over it to read it all.
+The bottom line shows stock, the last time you used the load, and the cost per round. It might say *Shot 12 days ago* or *Pressed Mar 3*. This comes from your Journal and Range Log. A note appears as a short preview. Hover over it to read the full text.
 
-On a card, the **⋯** button is always there. The other action buttons appear when you hover over the card. In table view they're all in the row. These are the actions:
+On a card, the **⋯** button is always visible. The other action buttons appear when you hover over the card. In table view, they appear in the row:
 
 | Button | Action |
 |--------|--------|
@@ -376,13 +376,13 @@ Click 🎯 **Log to Range Log** on factory ammo to record rounds fired today. En
 
 The buttons don't appear on retired or draft ammo.
 
-Delete asks you to confirm and names the load. If the load has Journal history, the dialog also offers **Retire instead**, which hides it and keeps that history.
+Delete asks you to confirm and names the load. If the load has Journal history, the dialog also offers **Retire instead**. This hides the load but keeps its history.
 
 Click the **⌄** chevron at the right of the stock line to expand a card and see the full component cost breakdown and volume costs. Click the small arrow at the left of the **Reloads** or **Factory** header to collapse that whole section; the app remembers it.
 
 **Finding ammo**
 
-Use the **Search** box to filter by name, caliber, type, or component name. Type several words to narrow it down; a load shows when it has them all. A number matches a whole number, so *124* doesn't find *1240*. The words you typed are highlighted on the cards and in the table.
+Use **Search** to find loads by name, caliber, type, or component name. Type several words to narrow the list. A load must match all of them. A number matches a whole number, so *124* won't find *1240*. Your search words are highlighted on cards and in the table.
 
 The row under the page title holds the count and the **filter chips**. Click a chip to turn it on; click it again to turn it off. Each chip shows how many loads it matches.
 
@@ -407,9 +407,9 @@ Both views start sorted by name, A to Z. In card view, the sort menu picks both 
 
 **Stock display**
 
-Ammo that tracks stock shows a **stock pill** on the card and a **Stock** column in table view. Factory ammo shows rounds and boxes left, e.g. *250 rds · 5 boxes* on the card and *250 rds (5 boxes)* in the table (see [2.2](#22-adding-a-factory-ammo-entry)). Reloads show the rounds left in their active Journal lots, e.g. *240 rds*, which matches the Journal's **Remaining** column (see [2.1](#21-adding-a-reload-entry)). Ammo with no stock tracked shows a grey **Not tracked** pill. Hover over it to see how to start tracking.
+Ammo with stock tracking shows a **stock pill** on the card and a **Stock** column in table view. Factory ammo shows rounds and boxes left, for example *250 rds · 5 boxes* on a card or *250 rds (5 boxes)* in the table (see [2.2](#22-adding-a-factory-ammo-entry)). Reloads show rounds left in active Journal lots, for example *240 rds*. This matches the Journal's **Remaining** column (see [2.1](#21-adding-a-reload-entry)). Ammo without stock tracking shows a grey **Not tracked** pill.
 
-On the card, the pill sits on the line under the recipe. Its color shows where you stand: **green** while you have stock, **orange** at or below your **Alert Below** threshold, and **red** at zero. Draft and retired ammo shows zero in grey, since you don't expect stock there. The table view shows the same pill. Hover over the pill to see how the number is worked out.
+On the card, the pill sits on the line under the recipe. Its color shows where you stand: **green** while you have stock, **orange** at or below your **Alert Below** threshold, and **red** at zero. Draft and retired ammo show zero in grey. The table view shows the same pill. Hover over it to see how the number is calculated.
 
 ![Screenshot: Expanded ammo card showing component breakdown](images/ammo-viewer.png)
 
@@ -564,7 +564,7 @@ Promoting a charge:
 - Sets the load's **powder charge** to the promoted value.
 - Changes the load's status to **Active**.
 - **Stars** all Journal entries for the promoted charge so they are easy to find in the Journal and Range Log.
-- **Unstars** any entries that belonged to a previously promoted charge (on re-promotion).
+- **Removes the star** from entries promoted for a previous charge.
 
 The load is now an active recipe, and the panel switches to a history view of the full development record.
 
@@ -588,7 +588,7 @@ The charge must be settled first. If the load has a charge ladder, promote a cha
 
 Every lot from the seating ladder is pressed at the settled charge. The charge stays the same even if you change the recipe later.
 
-The seating ladder works like the charge ladder. Log lots, add or remove values, record range results and read the chart. Click **Promote** on the best length. It becomes the load's COAL or CBTO, the load is set to **Active**, and its lots are starred.
+The seating ladder works like the charge ladder. Log lots, add or remove values, record range results, and read the chart. Click **Promote** on the best length. It becomes the load's COAL or CBTO, the load becomes **Active**, and its lots are starred.
 
 When a load has both ladders, use the **Charge** and **Seating** switch at the top of the panel to move between them.
 
@@ -633,7 +633,7 @@ To reset a single entry, use the **Reset to defaults** link in the Editor.
 
 ### 2.6 Shotshells
 
-Set **Ammo Class** to **Shotshell** in the Editor for shotgun reloads or factory shells. The **Caliber** field becomes **Gauge** (*12 ga*, *20 ga*, *.410 bore*, and so on). Two fields are added: **Shell Length** (e.g. *2-3/4"* or *70 mm*) and **Projectile** (**Shot**, **Buckshot**, or **Slug**).
+Set **Ammo Class** to **Shotshell** for shotgun reloads or factory shells. The **Caliber** field changes to **Gauge** (*12 ga*, *20 ga*, *.410 bore*, and so on). You can also enter **Shell Length** (for example *2-3/4"* or *70 mm*) and **Projectile** (**Shot**, **Buckshot**, or **Slug**).
 
 **Reloaded shotshells**
 
@@ -778,7 +778,7 @@ Click a card to edit it. On a card, the **⋯** button is always there. The othe
 
 ![Screenshot: Inventory card action buttons](./images/inventory-card-actions.png)
 
-**Archiving components**
+**Archive a component**
 
 When you stop using a component, such as a powder you won't buy again, archive it instead of deleting it. You'll be asked to confirm. Archived components are hidden from the list, left out of the cash totals, and no longer offered in the Editor's inventory lists or the Journal's brass and hull lists. Loads already linked to one stay linked.
 
@@ -798,7 +798,7 @@ Amounts use the component's stock unit: primers, rounds, cases, lb or kg. Hover 
 
 For brass, an **Info** column holds the same Consistency & Fit and Annealing icons as the cards.
 
-**Sorting**
+**Sort components**
 
 In **Card view**, the sort menu orders components by name, price, or stock, in either direction (for example **Stock: low to high**), or **None** (the order you added them). It starts on **Name: A–Z**.
 
@@ -823,7 +823,7 @@ When you create or edit a reload in the **Editor**, each component section (Powd
 ![Screenshot: Load editor with inventory dropdown and linked badge](./images/inventory-link-badge.png)
 
 **What the linked badge means:**  
-A small inventory icon next to the component name shows its values come from My Components. If you edit any field in that section, the link is removed and the load keeps its own copy of the values.
+A small inventory icon means the component values come from My Components. If you edit a value in that section, the link is removed. The load keeps its own copy of the value.
 
 You can also click the **×** on the badge to unlink without editing anything.
 
@@ -948,7 +948,7 @@ Hover over a firearm's photo thumbnail, in card or table view, to open its **dat
 
 ## 5. Reloading Journal
 
-The **Journal** tab is the heart of the app. Each time you sit down at the press, add an entry with the load, the number of rounds, and the date. Each entry gets the next **lot number**, ready to print on a box label. Over time, the journal becomes a searchable history of every batch you've pressed.
+Use the **Journal** to record each pressing session. Add the load, number of rounds, and date. Each entry gets the next **lot number**, which you can print on a box label.
 
 ![Screenshot: Journal tab showing the session list, add row at the bottom, and the summary panel](./images/journal-overview.png)
 
@@ -976,11 +976,11 @@ Component lots only fill in automatically for new entries. Older entries stay bl
 ![Screenshot: journal edit dialog showing the charge, COAL, and brass override fields](./images/journal-editor.png)
 
 
-**Starting lot number**  
+**Set the starting lot number**
 
 ![Screenshot: Next lot chip in the Reloading Logs header, and its edit mode](./images/journal-next-lot.png)
 
-The **Reloading Logs** header shows **Next lot #N** with a pencil, next to the title. Click it to set where numbering starts. The next lot number is always the first unused number at or above it. To start a new series at 100, for example, set it to 100. Lot numbers never repeat: if a number is taken, the next free one is used. Use it to continue a numbering you kept elsewhere, or to start a new series for a new project or caliber.
+The **Reloading Logs** header shows **Next lot #N** with a pencil. Click it to change the starting number. The app uses the first unused number at or above that value. For a new series at 100, set it to 100. The app never uses a lot number twice. Use this to continue a numbering system or start a new project or caliber.
 
 ### 5.2 Managing Journal Entries
 
@@ -1030,19 +1030,19 @@ Changing only an entry's quantity keeps its rate. Changing its load, charge over
 
 This only affects how past lots are *recorded*. **Cost Analysis** (section 9) always uses today's prices, because it answers "at current costs, how many rounds until my equipment pays for itself?", not "what did I spend?"
 
-If you used the app before this feature, your existing entries are locked in the first time you open the Journal, at the prices current then. The app has no record of what you paid earlier.
+If you used the app before this feature, existing entries lock at the first prices available when you open the Journal. The app cannot know what you paid earlier.
 
 **Component lots**
 Entries with component lots show a tag icon in the Notes column. Hover over it to see the powder, primer, bullet, and brass lots used for that batch.
 
 ![Screenshot: journal entry row showing all action buttons (star, edit, duplicate, print, archive, delete) and the Remaining Rounds column](./images/journal-entry.png)
 
-**Remaining Rounds column**
-The **Remaining** column shows how many rounds of each lot haven't been fired. It comes from the Range Log: each time you log rounds from a lot, the count goes down. When every round is accounted for, the lot is marked **Depleted**. You always know what's left on the shelf without keeping a separate count.
+**Remaining rounds**
+The **Remaining** column shows how many rounds of each lot are left. The Range Log lowers this number as you log rounds. When nothing is left, the lot is marked **Depleted**.
 
 Depleted lots are shown by default. Click the **depleted filter** button in the header (the empty box) to hide them. The page description then ends with an **"N depleted hidden"** link. Click it, or the button again, to show them. The app remembers your choice.
 
-**Archiving and restoring entries**
+**Archive or restore an entry**
 Click **📦 Archive** to move a lot out of the active list without deleting it. Archived entries stay in your history and still count in the Journal statistics, but their unfired rounds no longer count toward the load's stock in My Ammo. When any entries are archived, the page description ends with an **"N archived hidden"** link. Click it (or the archive filter button in the header) to show them, and click **hide archived** to hide them again. Archived rows are dimmed and tagged **Archived**. Click **Restore** on a row to make it active again.
 
 Use the **Search** box to find entries by any of their fields: lot number, date, rounds, notes, component lots, and the load's name, caliber and components. Type one or more words, in any order. An entry shows when it holds every word, for example *n320 124* or *lot 108*. A number matches a whole number, so *108* finds lot 108 but not 1081. Dates work as typed or written out, such as *2026-12-20* or *december 2026*. For example, search a primer lot code to list every batch pressed with it.
@@ -1099,7 +1099,7 @@ These totals update as you add entries. Each lot is costed at its locked-in rate
 
 ## 6. Range Log
 
-The **Range Log** is where you record what happens after the ammo leaves the bench. For each range trip, add a session: pick the firearm, enter the date and distance, then list each lot you fired with its round count and notes. Lots can come from the Reloading Journal, reload batches you enter by hand, or factory ammo. Over time it becomes a searchable record linking every range trip to the lots and recipes you shot.
+Use the **Range Log** to record what happens after the ammo leaves the bench. Add a session with the firearm, date, distance, and lots you fired. You can use lots from the Reloading Journal, reload batches you enter by hand, or factory ammo.
 
 ![Screenshot: Range Log tab showing the session list](./images/range-log-overview.png)
 
@@ -1143,7 +1143,7 @@ For every lot you can also record how it performed:
 | **Notes** | Per-lot observations |
 
 **Entering a shot string**
-Paste the shot string from your chronograph and the app works out **Avg fps**, **ES**, and **SD** for you. Those three fields are then locked so they always match the shots. SD is worked out over all the shots (population SD), the same way the Garmin Xero does. Sessions saved before 2.18.3 keep their SD until you edit them. Clear the shot string to type the numbers yourself. The shots are saved with the session. The session's range report shows them as a chart with the average and spread.
+Paste the shot string from your chronograph. The app calculates **Avg fps**, **ES**, and **SD** and fills in those fields for you. SD uses all the shots (population SD), the same way the Garmin Xero does. Sessions saved before 2.18.3 keep their SD until you edit them. Clear the shot string to enter the numbers yourself. The session report shows the shots as a chart with the average and spread.
 
 **Importing from a Garmin Xero**
 Plug the Garmin Xero into your computer with its USB cable. It shows up as a drive named **GARMIN**.
@@ -1177,9 +1177,9 @@ The **Imperial / Metric** toggle in the page header switches how velocity, group
 
 ### 6.2 Managing Range Sessions
 
-Sessions are listed newest first. The search, the starred filter and the firearm or load you pick in the statistics stay set when you switch tabs. They clear when you clear them, or when the app restarts. Each lot chip in the row shows the average speed, its SD when there is one, and the group size after a **Ø**. A lot with a shot string also shows a tiny line of its shots before the speed; hover over the chip to see how many shots. Click a chip to open its ammo's **Data Sheet**; **Show in My Ammo** takes you to it in My Ammo. Click a row to open its **range report** (see below). The report shows every lot in full: its ammo, velocity, shot string and targets. A lot with several targets shows them all, and its group is the best one.
+Sessions are listed newest first. Search, starred filters, and statistics selections stay in place when you switch tabs. They clear when you clear them or restart the app. Each lot chip shows average speed, SD, and group size. Hover over a chip to see its shots. Click a chip to open the ammo **Data Sheet**. Click **Show in My Ammo** to open the ammo in My Ammo. Click a row to open the **range report** below. It shows the ammo, velocity, shot string, and targets for every lot.
 
-**Best group marking**: for each firearm, the lot with the smallest group gets a small gold bullseye on its lot badge. It moves automatically when you log a better group.
+**Best group marking**: for each firearm, the lot with the smallest group gets a gold bullseye on its lot badge. It moves when you add a better group.
 
 
 Each session row has action buttons on the right:
@@ -1383,11 +1383,11 @@ Before placing shots, set the scale so the statistics are in real units:
 3. Click the other end.
 4. In the **Configuration** sidebar, enter the real-world distance between those two points and choose the unit (in / cm / mm).
 
-To adjust a reference point, drag it. With **Ref** chosen, a click moves the closer of the two points. All statistics update whenever the calibration changes.
+To adjust a reference point, drag it. With **Ref** chosen, a click moves the closer of the two points. All statistics update after the calibration changes.
 
 When you type a new distance, or change the unit, the reference line grows or shrinks to match, keeping the same scale. Then drag its ends onto the feature you measured.
 
-> **Tip:** Use a printed grid square, a ring of known diameter, or any other feature you can measure. Note the measurement before the session so it's ready when you upload the photo.
+> **Tip:** Use a printed grid square, a ring of known size, or another feature you can measure. Write down the size before the session. It will be ready when you upload the photo.
 
 **Configuration panel fields**
 
@@ -1904,7 +1904,7 @@ When some loads have few groups or few chrono shots, a short note reminds you to
 |--------|--------|
 | **Load** | Load name, with bullet, charge and COAL or CBTO below. Factory ammo has a **Factory** badge |
 | **Shots** | Chrono shots across the row's lots |
-| **Avg fps** | Average velocity, with a bar. Shot strings are joined, then worked out again |
+| **Avg fps** | Average velocity, with a bar. Shot strings are joined, then calculated again |
 | **SD** | Standard deviation of velocity, with a bar |
 | **ES** | Extreme spread of velocity |
 | **Group** | Average group size, with a bar |
@@ -1947,7 +1947,7 @@ It shows the summary, the three best-of figures and the load list with its bars.
 
 ## 9. Cost Analysis (Break-Even)
 
-**Cost Analysis** compares the running cost of reloading, including your equipment, with buying factory ammo, and shows when reloading becomes cheaper overall.
+**Cost Analysis** compares the running cost of reloading, including equipment, with buying factory ammo. It shows when reloading becomes cheaper overall.
 
 ![Screenshot: Cost Analysis tab: full view](images/cost-analysis.png)
 
@@ -1977,7 +1977,7 @@ For reloads, you can switch to **Rounds** mode with the switch at the top of the
 
 Rounds you log in the **Journal** are added here automatically. The number next to each reload's input is its *effective total*: what you entered (your pre-journal baseline) plus your journal rounds.
 
-This helps if you were reloading before you started the journal: enter your earlier round count as a baseline, and the journal adds to it. Starting fresh? Leave it at zero.
+This is useful if you reloaded before you started the journal. Enter your earlier round count as a baseline. The journal adds to it. Starting fresh? Leave it at zero.
 
 ### 9.2 Equipment Costs
 
@@ -2028,17 +2028,19 @@ If reloading costs more per round than factory, the lines never cross and a warn
 
 ## 10. Cost Comparison
 
-**Cost Comparison** lets you pick any mix of reload and factory entries and compare their costs side by side.
+Use **Cost Comparison** to compare the cost of reload and factory entries.
 
 ![Screenshot: Cost Comparison tab with entries selected](./images/comparison-selection.png)
 
-**Selecting entries**  
-Click an entry to select or clear it. Selected reloads are green and factory ammo amber. You can select as many as you like.
+**Select entries**
+
+Click an entry to select or clear it. Reloads appear in green and factory ammo in amber. Select as many entries as you want.
 
 Retired ammo is hidden. Turn on the **Retired** switch in the header to show it and include it in the comparison. Hidden retired ammo is left out of the results.
 
-**Reading the comparison**  
-With entries selected, you'll see:
+**Read the comparison**
+
+With entries selected, you will see:
 
 - A **bar chart** of cost per round for every selected entry.
 - A **cost table** with totals for 50, 100, and 1,000 rounds for each entry.
@@ -2055,7 +2057,7 @@ Use the **Search** box above the selection list to filter by name, caliber, type
 
 ## 11. Guided Tour
 
-Click **Tour** in the top navigation bar to start the built-in walkthrough at any time.
+Click **Tour** in the top navigation bar to start the built-in walkthrough.
 
 The tour highlights the main parts of the app and shows:
 
@@ -2069,7 +2071,7 @@ The tour highlights the main parts of the app and shows:
 - how to switch between simple selection and reload round-count analysis
 - which values to check in the analysis stats cards
 
-You can close the tour at any time. It's meant to help new users find their way.
+Close the tour at any time. It helps new users find their way.
 
 ---
 
@@ -2078,12 +2080,12 @@ You can close the tour at any time. It's meant to help new users find their way.
 The top right of the header has an **About** button and a **Settings** button.
 
 **Settings**
-- **Follow System Theme**: matches your device's light or dark mode, and switches as soon as the device does
-- **Caliber Color Edge**: shows the caliber color as a thin line on the left edge of My Ammo and My Components cards. On by default
-- **Currency Symbol**: changes the currency shown across cards, tables, and analysis views
-- **Decimal Places**: how many decimal places are shown for per-round costs and for powder and shot stock. The app keeps the full value and only rounds what you see. Box totals always show two decimals
-- **Paper Size**: **Letter** or **A4**, the paper printed reports are laid out for, and the page new target sheets start on. The binder holes follow it: 3 holes 4.25 in apart, centred on the sheet
-- **Save Photo Location**: keeps the GPS location stored in target photos. Turn it off to drop the location when a photo is loaded
+- **Follow System Theme**: matches your device's light or dark mode
+- **Caliber Color Edge**: shows the caliber color as a thin line on ammo and component cards. It is on by default
+- **Currency Symbol**: changes the currency shown in cards, tables, and analysis
+- **Decimal Places**: sets decimals for per-round costs and powder or shot stock. The app keeps the full value and only rounds what you see. Box totals always show two decimals
+- **Paper Size**: sets **Letter** or **A4** for printed reports and new target sheets. The binder holes follow the paper size
+- **Save Photo Location**: keeps the GPS location stored in target photos. Turn it off to remove the location when you load a photo
 
 ![Screenshot: Settings showing the configuration of the application](./images/app-settings.png)
 
@@ -2093,7 +2095,7 @@ The app starts in the **dark theme**. With **Follow System Theme** on, it follow
 
 ## 13. Import & Export
 
-Your whole library can be saved to a file and restored later, or moved to another computer. That includes ammo entries, tax defaults, equipment costs, load selections, components, journal, range log, firearms, and targets, with all photos.
+Save your whole library to a file, restore it later, or move it to another computer. This includes ammo, tax defaults, equipment costs, load selections, components, journal entries, range logs, firearms, targets, and photos.
 
 **Exporting**
 Click **Export** in the top bar. A `.zip` file with all your data and photos is downloaded.
@@ -2101,13 +2103,13 @@ Click **Export** in the top bar. A `.zip` file with all your data and photos is 
 **Importing**
 Click **Import** and choose an exported `.zip` file (or a `.json` file from an older version). A dialog tells you whether a backup will be made first (see Auto-backup below). Confirm to continue. The file's data replaces your current library.
 
-> **WARNING: Import overwrites your current data.** Export first if you want to keep your existing entries, or enable Auto-backup in Settings so a backup is downloaded automatically before every import.
+> **Warning: Import replaces your current data.** Export first to keep the existing entries, or turn on Auto-backup in Settings to save a backup before every import.
 
 **Auto-backup**
 In **Settings**, **Auto-backup on import** downloads a backup `.zip` of your current data before an import replaces it. It's on by default. If you turn it off, imports can't be undone.
 
 **Backward compatibility**
-Exports from earlier versions (`.json` files) still import. They don't include target photos, which that format didn't support; everything else is restored.
+Exports from earlier versions (`.json` files) still import. They do not include target photos. Everything else is restored.
 
 ![Screenshot: Export and Import buttons in the navigation bar](./images/header-tabs.png)
 
