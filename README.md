@@ -2,7 +2,6 @@
 
 Keep your components and loads together. Plan charge workups, log each batch with a lot number, print box labels, import chronograph readings, analyze targets, and see what each round costs.
 
-
 ![Workflow diagram: From the bench to the range.](./images/workflow.svg)
 
 Use it in your browser or as a desktop app. It works as a load log and can replace your reloading spreadsheet.
@@ -21,7 +20,7 @@ If Reloading Tracker saves you time at the bench or helps replace a spreadsheet,
 
 [![Support via PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white)](https://paypal.me/pacomalpartida)
 
-# User guide for version 2.21.1
+# User guide for version 2.22.0
 
 ### Highlights
 
@@ -80,7 +79,6 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
   </tr>
 </table>
 
-
 ## ⚠️ IMPORTANT SAFETY DISCLAIMER ⚠️
 
 > **Warning: Do not use the load data in this guide.**
@@ -110,23 +108,28 @@ One screen for each step of the [Recommended Workflow](#recommended-workflow), f
    - [Adding a Component](#31-adding-a-component)
    - [Managing Components](#32-managing-components)
    - [Linking Inventory to Loads](#33-linking-inventory-to-loads)
+   - [Price History and Restock](#34-price-history-and-restock)
 4. [Firearms Registry](#4-firearms-registry)
    - [Adding a Firearm Profile](#41-adding-a-firearm-profile)
    - [Managing Firearm Profiles](#42-managing-firearm-profiles)
    - [Filtering and Searching](#43-filtering-and-searching)
    - [Card and Table Views](#44-card-and-table-views)
    - [Firearm Datasheet](#45-firearm-datasheet)
+   - [Maintenance Log](#46-maintenance-log)
+   - [Firearm Log Report](#47-firearm-log-report)
 5. [Reloading Journal](#5-reloading-journal)
    - [Logging a Session](#51-logging-a-session)
    - [Managing Journal Entries](#52-managing-journal-entries)
    - [Printing a Lot Label](#53-printing-a-lot-label)
    - [Journal Statistics](#54-journal-statistics)
+   - [Printing the Reloading Log](#55-printing-the-reloading-log)
 6. [Range Log](#6-range-log)
    - [Logging a Range Session](#61-logging-a-range-session)
    - [Managing Range Sessions](#62-managing-range-sessions)
    - [Starring Sessions](#63-starring-sessions)
    - [Range Log Statistics](#64-range-log-statistics)
    - [Field Sheet](#65-field-sheet)
+   - [Scan Box](#66-scan-box)
 7. [Targets](#7-targets)
    - [Target Analysis](#71-target-analysis-sub-tab)
      - [Creating a Target Record](#711-creating-a-target-record)
@@ -261,7 +264,7 @@ The top bar has eight main tabs:
 
 An **Editor** tab appears when you add or edit an ammo entry.
 
-The top bar also has **Tour**, **About**, and **Settings**. Tour walks you through the app. About shows the version, author, and license. Settings has display options such as theme, currency, and cost precision.
+The top bar also has **About** and **Settings**. About shows the version and links to this guide, and starts the guided tour. Settings has display options such as theme, currency, and cost precision.
 
 **Customizing the tab bar**
 
@@ -274,7 +277,6 @@ A **Customize Tabs** pencil button is next to the tabs. It lets you:
 Your tab layout is saved automatically. A tab added in an update, such as **Performance**, appears next to where it sits by default, so your own order is kept.
 
 ![Reloading Tracker: main application and navigation tabs](./images/header-tabs.png)
-
 
 ![Reloading Tracker: Customizing tabs](./images/custom-tabs.png)
 
@@ -608,7 +610,7 @@ The retune replaces the earlier charge ladder in the panel. The load goes back t
 
 #### Workup data in the printed data sheet
 
-When you print a load's **Data Sheet** from My Ammo, it includes the Charge Workup card if there's development data: the ladder summary and the chart. The figures for each charge are in the **Performance** card above it.
+When you print a load's **Data Sheet** from My Ammo, it includes the Charge Workup card if there's development data: the ladder summary and the chart. The figures for each charge are in the **Performance** card above it. In the preview, hover over a charge on the chart to see its figures. The chart uses the sheet's **Units**.
 
 Until you promote a charge, the recipe's Powder line shows the current charge and the workup range, for example *Win. 231 · 4.3 gr · workup 4–4.4 gr*.
 
@@ -648,11 +650,9 @@ The reload form swaps the cartridge sections for shotshell ones:
 
 Hulls, wads, shot, and slugs can be picked from My Components like any other component (see [3.3](#33-linking-inventory-to-loads)). Hulls, wads, and slugs saved with a gauge only appear for loads of that gauge. The cost breakdown lists the shot, wad, and hull cost per shell.
 
-
 **Factory shotshells**
 
 Factory entries take the same gauge, shell length, and projectile, plus optional payload, shot material and size, pellet count, slug weight, **Dram Equivalent**, and **Velocity**. Pricing, taxes, and stock work as for any factory ammo (see [2.2](#22-adding-a-factory-ammo-entry)).
-
 
 > Shotshell recipes are tested as an exact combination of hull, primer, powder, wad, and payload. Don't swap any one of them without published data for the new combination.
 
@@ -660,7 +660,7 @@ Factory entries take the same gauge, shell length, and projectile, plus optional
 
 ## 3. My Components
 
-**My Components** is your catalog of reloading components. Define each component once, then pick it from a list when you edit a reload, instead of retyping names and prices. When a price changes, update it here and every linked load updates.
+**My Components** is your catalog of reloading components. Define each component once, then pick it from a list when you edit a reload, instead of retyping names and prices. When a price changes, update it here and every linked load updates. Log each purchase with **Restock** to keep a price history (see [3.4](#34-price-history-and-restock)).
 
 ![Screenshot: My Components tab showing grouped components with filter tags](./images/my-inventory.png)
 
@@ -682,7 +682,7 @@ Like My Ammo, My Components has **Cards** and **Table** views. Click the small a
 
 Click **Add Component** in the top-right corner, or the small **+** in a section header to start with that type selected.
 
-The form has labeled sections: **Specs** for bullets, wads, shot and slugs, **Basics** for brass and hulls, and **Consistency & Fit** and **Annealing** for brass. Every type ends with **Pricing**, **Stock** and **Notes**, in that order, so the price always sits just above the stock.
+The form has labeled sections: **Specs** for bullets, wads, shot and slugs, **Basics** for brass and hulls, and **Consistency & Fit** and **Annealing** for brass. Every type ends with **Pricing**, **Stock**, **Notes** and **Price History**, in that order.
 
 **Component Type**  
 Pick one of the eight types at the top of the form. The type can't be changed after saving; to use a different type, create a new component and delete the old one.
@@ -694,7 +694,7 @@ A descriptive label, e.g. *Titegroup*, *CCI 500 Small Pistol*, *124gr FMJ RN*, *
 Upload a photo of the component. iPhone HEIC photos are converted automatically. The photo is resized for storage and shown as a thumbnail on the card or in the table's Photo column (see [3.2](#32-managing-components)). Click **Remove** to clear it.
 
 **Price** *(required)*  
-What you paid, before tax and with shipping added. Taxes are applied in My Ammo, so don't include them here. For powder and shot, this is the price per pound (Imperial) or per kilogram (Metric). For everything else, it's the total price for the quantity below.
+What you paid, before tax and with shipping added. Taxes are applied in My Ammo, so don't include them here. For powder and shot, this is the price per pound (Imperial) or per kilogram (Metric). For everything else, it's the total price for the quantity below. Once the component has a price history, this field and the quantity follow the newest purchase (see [3.4](#34-price-history-and-restock)).
 
 **Quantity / Weight** *(required)*  
 - *Powder, Shot*: the weight the price covers (lb or kg). A 1 lb jug at $28.99 and a 4 lb jug at $89.99 both work out to the right price per pound in a load.
@@ -746,7 +746,10 @@ A low-stock threshold, in the same unit as **Stock on hand**. At or below it, th
 The manufacturer's lot code for the batch you have on hand, e.g. *VG-2291*. New Journal entries record it automatically (see [5.1](#51-logging-a-session)), so update it when you open a new jug of powder or box of primers.
 
 **Notes**  
-Optional free-text field for suppliers or any other reference.
+Optional free text for suppliers or any other reference. Press Return to start a new line.
+
+**Price History** *(optional)*  
+Your past purchases of this component. Add old ones here to backfill the history. See [3.4](#34-price-history-and-restock).
 
 Click **Save**. The card appears in its section right away.
 
@@ -755,12 +758,13 @@ Click **Save**. The card appears in its section right away.
 Each component card shows:
 - The photo (or type icon) and name, with a one-line spec summary under the name, e.g. *124 gr · .355 · 9mm Luger · OAL 1.169 in* for a bullet, or *9mm Luger · 5× reloads* for brass
 - **Stock**: a pill, if you track stock. It's **green** while you have stock, **orange** at or below your alert, and **red** at zero, the same as My Ammo. Powder and shot show the decimals set in **Decimal Places** in Settings (two to start); hover over the pill for the exact amount and your alert level.
-- **Value on hand**: what that stock is worth, next to the pill
+- **Value on hand**: what that stock is worth, next to the pill. With a price history, it uses the average cost.
 - **Stock bar**: shown when you set an alert. The bar is your stock and the tick is your alert, on the same scale. With plenty in stock, the bar is full and the tick sits near the start. When stock drops below four times your alert, the tick stays a quarter of the way along and the bar shrinks toward it.
 - **Price**: the cost per unit (e.g. *$22.50/lb*, or *$0.16 ea* for a primer). Prices per pound or kilo always show two decimals. The form keeps the price and quantity you entered; the card and table show only the per-unit cost.
+- **Avg Cost**: the average price you paid per unit, shown once the component has a price history. See [3.4](#34-price-history-and-restock).
 - **Lot**: the lot number on hand, shown only when one has been entered.
 - **Journalled** and **Deducted**: how much the Journal has used. See below.
-- Notes (if any), as a short preview at the bottom
+- Notes (if any), as a one-line preview at the bottom. Hover over a long or multi-line note to read it all.
 
 Brass with **Consistency & Fit** or **Annealing** data shows a **Details** entry with an icon for each: a ruler for Consistency & Fit, a flame for Annealing. Hover over an icon to see the details.
 
@@ -772,9 +776,10 @@ Click a card to edit it. On a card, the **⋯** button is always there. The othe
 
 | Button | Action |
 |--------|--------|
+| 🛍️ Restock | Logs a new purchase, and can add it to stock. Not shown on archived components. See [3.4](#34-price-history-and-restock). |
 | ✏️ Edit | Opens the component for editing. The type can't be changed. |
 | 📦 Archive | Retires the component without deleting it. Becomes **Restore** on an archived component. See below. |
-| ⋯ More | **Duplicate** makes a copy with *(copy)* added to the name, handy when a component comes in several package sizes. **Delete** removes it for good; linked loads keep their last values but are no longer linked. |
+| ⋯ More | **Duplicate** makes a copy with *(copy)* added to the name, handy when a component comes in several package sizes. The copy starts with an empty price history. **Delete** removes it for good; linked loads keep their last values but are no longer linked. |
 
 ![Screenshot: Inventory card action buttons](./images/inventory-card-actions.png)
 
@@ -806,7 +811,7 @@ In **Table view**, click the **Name**, **Price**, or **Stock** column header ins
 
 **Photo thumbnails**
 
-Components with a photo (see [3.1](#31-adding-a-component)) show it as a thumbnail in place of the type icon on the card, or in the table's Photo column. Components without a photo show their type icon there instead, or the caliber tag for bullets, brass and hulls. Hover over the thumbnail or icon, or tab to it and press Enter, to see the name, type, price, stock, lot number, and key specs.
+Components with a photo (see [3.1](#31-adding-a-component)) show it as a thumbnail in place of the type icon on the card, or in the table's Photo column. Components without a photo show their type icon there instead, or the caliber tag for bullets, brass and hulls. Hover over the thumbnail or icon, or tab to it and press Enter, to see the name, type, price, average cost (with a price history), stock, lot number, and key specs.
 
 For brass, the popup also shows the OAL, case capacity, annealer and its settings. With two or more weighed cases, it shows the weight range, spread and SD.
 
@@ -814,7 +819,7 @@ For brass, the popup also shows the OAL, case capacity, annealer and its setting
 
 **Cash-in-hand totals**
 
-Each section header shows the total value of that section's stock (quantity × price). A grand total sits at the top of the page. Archived components never count. Search and filter tags don't change the totals, but a section's caliber filter does: pick .308 Win in Bullets and you see only the value of your .308 Win bullets, and the grand total follows.
+Each section header shows the total value of that section's stock: the sum of each card's value on hand (stock × price per unit, or × average cost for components with a price history). A grand total sits at the top of the page. Archived components never count. Search and filter tags don't change the totals, but a section's caliber filter does: pick .308 Win in Bullets and you see only the value of your .308 Win bullets, and the grand total follows.
 
 ### 3.3 Linking Inventory to Loads
 
@@ -830,6 +835,8 @@ You can also click the **×** on the badge to unlink without editing anything.
 **Auto-update behaviour:**  
 When you change a component in My Components, such as a new powder price, every reload still linked to it recalculates right away.
 
+For a component with a price history, linked reloads use the **average cost** instead of the current price. See [3.4](#34-price-history-and-restock). When you open such a load in the Editor, its prices show rounded to the cent; the load keeps the exact average.
+
 > **Tracking cost changes across batches.** Each journal entry locks in its cost per round when you log it, using the prices at that moment (see [5.2](#52-managing-journal-entries)). Changing a price later doesn't change what past lots cost.
 >
 > You can still duplicate a load and link the copy to a different inventory item if you want two recipes side by side, for example to compare batches in Cost Analysis. You don't need to do it just to keep old costs accurate.
@@ -839,17 +846,75 @@ In My Ammo's expanded card, components linked to My Components show a small inve
 
 ![Screenshot: Expanded ammo card showing inventory link badges on components](./images/inventory-badge-card.png)
 
+### 3.4 Price History and Restock
+
+Each component can keep a list of your purchases: when you bought it, what you paid, and how much. The app uses it to work out the average price you paid and to show how the price has changed.
+
+**Restock: log a new purchase**
+
+Click 🛍️ **Restock** on a card or table row. The **Restock** dialog opens with these fields:
+
+| Field | Description |
+|-------|-------------|
+| **Date** *(required)* | The purchase date, up to today. Starts at today. |
+| **Vendor** | Optional. Where you bought it, e.g. *Midway*. |
+| **Price Paid ($)** *(required)* | The total you paid for the quantity. The hint under it shows the price per unit as you type. |
+| **Quantity** or **Weight** *(required)* | How much you bought. Powder and shot use lb or kg, the component's measurement system. Everything else is a count. It starts at the component's usual pack size. |
+| **Lot #** | Optional. The manufacturer's lot code. |
+| **Notes** | Optional, e.g. *sale, hazmat fee incl.* |
+
+The **Add … to stock** switch adds the quantity to **Stock on hand**, e.g. *Add 1,000 primers to stock*. It's on when the component tracks stock. Turn it on for a component that doesn't, and stock tracking starts at that quantity.
+
+Click **Restock** to save. If it's your newest purchase by date:
+- the component's **Price** and quantity change to what you just paid
+- a **Lot #** you entered becomes the component's lot
+
+![Screenshot: Restock dialog for a primer, with Date, Vendor, Price Paid, Quantity, Lot # and the Add to stock switch on](./images/restock-dialog.png)
+
+**Backfill and edit past purchases**
+
+Open the component and scroll to **Price History**, after **Notes**. Click **Add Past Purchase** to enter an old purchase. It has the same fields as Restock, without the stock switch, so it never changes your stock.
+
+The section shows:
+- **Average**: the average price per unit over all purchases, e.g. *Average $0.08 ea over 4 purchases*. Ammo costs use it.
+- A small trend line of the price per unit, once there are three or more purchases.
+- A table of purchases, newest first: **Date**, **Paid**, **Qty** (or **Weight**), **Per Unit**, and **Vendor · Lot**. Hover over the Vendor · Lot cell to read the notes.
+
+Use the pencil to edit a purchase and the bin to delete it. After any change, **Price** and the quantity in **Pricing** follow the newest purchase. Changes are saved when you click **Update**; **Cancel** throws them away.
+
+![Screenshot: Edit Component dialog scrolled to the Price History section, with four purchases, the average and the trend line](./images/price-history-editor.png)
+
+**How the average works**
+
+The average is weighted by how much you bought: the total you paid, divided by the total quantity. For example, 100 primers for $10 and 900 for $72 make $82 for 1,000 primers, or $0.082 each. A big purchase counts more than a small one.
+
+Powder and shot bought in the other unit are converted, so a 1 kg purchase counts correctly for a component priced per lb.
+
+**Where the average is used**
+
+- **Ammo costs**: every reload linked to the component uses the average cost per unit. That covers My Ammo, new Journal lots, Cost Tools and Performance. A component with no purchases logged uses its current price.
+- **Value on hand** on the card, and the section and grand totals.
+- **Journal lots** keep the cost they were logged with. A new purchase only changes the cost of lots you log from then on.
+
+**On the card**
+
+The **Avg Cost** entry shows the average per unit and the change from your first purchase to your latest, e.g. *$0.07 ea ▲ 138%*. A rise is red and a drop is green. Hover over it to see the number of purchases, the exact change since the first purchase date, and your three most recent purchases with their price per unit and vendor.
+
+![Screenshot: Component card showing the Avg Cost spec with its trend and tooltip](./images/inventory-avg-cost.png)
+
 ---
 
 ## 4. Firearms Registry
 
-The **Firearms** tab is your catalog of the firearms you own and shoot. Every firearm here appears in the Range Log's firearm list, so your sessions stay tied to a known gun instead of a typed name. A profile holds the details that matter for load development (caliber, action, barrel length, and twist rate), plus a photo, serial number, price, and the mounted optic.
+The **Firearms** tab is your catalog of the firearms you own and shoot. Every firearm here appears in the Range Log's firearm list, so your sessions stay tied to a known gun instead of a typed name. A profile holds the details that matter for load development (caliber, action, barrel length, and twist rate), plus a photo, serial number, price, and the mounted optic. It also tracks barrel life, cleaning and the recoil spring from the rounds you log in the Range Log, keeps a maintenance log, and prints a **Firearm Log** report.
 
 ![Screenshot: Firearms tab showing firearm profiles in card view, grouped by caliber, with caliber filter chips](./images/firearms-overview.png)
 
 ### 4.1 Adding a Firearm Profile
 
-Click **Add Firearm** in the top-right corner. The dialog has a **Firearm** section and an optional **Optics** section.
+Click **Add Firearm** in the top-right corner. The dialog has two tabs: **Firearm**, with the details below, and **Maintenance** (see [Maintenance tab](#maintenance-tab)). The tabs stay at the top while the form scrolls. If you don't track maintenance, you can ignore the second tab.
+
+The **Firearm** tab has a **Firearm** section and an optional **Optics** section.
 
 **Firearm**
 
@@ -890,6 +955,42 @@ Click **Save**. The firearm shows up in the list and in the Range Log's firearm 
 
 ![Screenshot: Firearm form dialog showing the Firearm section (Name, Type, Action, Caliber, Barrel, Twist, Photo, Serial, Price) and the Optics section (Manufacturer, Model, Type, Magnification, Focal Plane, Reticle, Turret Units, Zero Distance)](./images/firearm-form-dialog.png)
 
+#### Maintenance tab
+
+The **Maintenance** tab tracks wear from the rounds this firearm fired in the Range Log. Every field is optional. Leave an interval empty and the app uses a typical value, shown in the field as e.g. *250 (typical)*.
+
+**Recoil Spring** *(Semi-Auto action only)*
+
+| Field | Description |
+|-------|-------------|
+| **Replace Every** | Rounds between recoil spring changes. Typical: 3,000 for a handgun, 5,000 for a rifle or shotgun. |
+| **Fired Before Logging** | Rounds the original spring fired before you started using the Range Log. Greyed out once you've logged a new spring. |
+| **Current Spring** | *Original spring*, or *Fitted* and the date of the latest spring change. **Replace Spring…** opens the maintenance log with **Recoil spring replaced** picked. |
+| **On This Spring** | Rounds on the current spring against the interval, with a bar and a percentage. The hint shows about how many rounds are left, or *Due for a new recoil spring*. |
+
+**Barrel Life**
+
+| Field | Description |
+|-------|-------------|
+| **Expected Life** | Rounds the barrel is expected to last. Leave it empty to use the typical life for the caliber, e.g. 3,000 for 6.5 Creedmoor or 10,000 for .308 Winchester. With no known caliber, it uses the type: 25,000 for a handgun, 5,000 for a rifle, 100,000 for a shotgun. |
+| **Fired Before Logging** | Rounds the original barrel fired before you started using the Range Log. Greyed out once you've logged a new barrel. |
+| **Current Barrel** | *Original barrel*, or *Fitted* and the date of the latest barrel change. **Replace Barrel…** opens the maintenance log with **Barrel replaced** picked. |
+| **Barrel Used** | Rounds through the current barrel against its expected life, with a bar and a percentage. The hint shows about how many rounds are left, or how far past its expected life it is. |
+
+**Maintenance**
+
+| Field | Description |
+|-------|-------------|
+| **Clean Every** | Rounds between cleanings. Typical: 250 for a rifle, 500 for a handgun or shotgun. |
+| **Since Last Cleaning** | Range Log rounds after the last logged cleaning, against the interval. The hint shows the last cleaning date, *No cleaning logged yet*, or *Due for cleaning*. |
+
+How the counts work:
+- A new barrel or spring counts from the start of its day: rounds logged that same day go on the new part.
+- A cleaning counts from the end of its day: rounds logged that same day count as before the cleaning.
+- **Replace Barrel…** and **Replace Spring…** appear only when you edit a saved firearm.
+
+![Screenshot: Firearm form on the Maintenance tab, showing the Recoil Spring, Barrel Life and Maintenance sections](./images/firearm-form-maintenance.png)
+
 ### 4.2 Managing Firearm Profiles
 
 Click a card to edit it. On a card, the action buttons appear when you hover over it. In table view they're always in the row. These are the actions:
@@ -897,8 +998,9 @@ Click a card to edit it. On a card, the action buttons appear when you hover ove
 | Button | Action |
 |--------|--------|
 | ✏️ Edit | Opens the profile for editing. If you rename the firearm, its past Range Log sessions follow the new name. |
-| 📦 Archive | Retires the firearm without deleting it. Becomes **Restore** on an archived firearm. See below. |
-| ⋯ More | **Delete** removes the profile for good. Past Range Log sessions keep the firearm's name. |
+| 🔧 Maintenance | Opens the firearm's maintenance log. See [4.6](#46-maintenance-log). |
+| 📄 Firearm Log | Opens the Firearm Log report for this firearm. See [4.7](#47-firearm-log-report). |
+| ⋯ More | **Archive** retires the firearm without deleting it; on an archived firearm it's **Restore**. See below. **Delete** removes the profile for good. Past Range Log sessions keep the firearm's name. |
 
 You're asked to confirm before deleting.
 
@@ -926,9 +1028,9 @@ Search and chips work together: the list shows the firearms that match both.
 
 The **Cards** / **Table** buttons switch the layout. The tab remembers your choice. Click the small arrow at the left of a caliber group to collapse it.
 
-**Card view** (default): each firearm is a compact tile. The header shows its photo (or a firearm icon), the name, and the type and action, e.g. *Rifle · Semi-Auto*. The body leads with the rounds fired: the rounds logged with this firearm in the Range Log, and the date you last shot it. Below that, a small grid shows only the fields you filled in: Barrel, Twist, Price, Optic, and Serial. Long notes are shortened; hover over the note to read it all.
+**Card view** (default): each firearm is a compact tile. The header shows its photo (or a firearm icon), the name, and the type and action, e.g. *Rifle · Semi-Auto*. The body leads with the rounds fired: the rounds logged with this firearm in the Range Log, and the date you last shot it. Under it, a thin **Barrel** bar shows how much of the barrel's expected life is used, e.g. *Barrel 42%*. It turns orange at 80% and red, with a **!**, at 100% or more. Hover over it for the rounds used, the expected life and about how many are left. **Cleaning due** and **Spring due** pills appear when they're due; click one to open the maintenance log. Below that, a small grid shows only the fields you filled in: Barrel, Twist, Price, Optic, and Serial. Long notes are shortened; hover over the note to read it all.
 
-**Table view**: one row per firearm, with columns for Name (with its photo), Type, Action, Barrel, Twist, Optic, and Fired (rounds and last range date). Serial number and price are on the card. Notes show as a short preview under the name; hover over it to read it all. On a narrow screen the table scrolls sideways and the Name column stays in view.
+**Table view**: one row per firearm, with columns for **Name** (with its photo), **Type** (type and action, e.g. *Handgun · Semi-Auto*), **Barrel**, **Twist**, **Optic**, **Rounds** (rounds fired and the last range date, or *Not fired*), **Barrel Life** (the same bar as the card), and **Service** (the **Cleaning due** and **Spring due** pills, or *Up to date*). Serial number and price are on the card. Notes show as a short preview under the name; hover over it to read it all. On a narrow screen the table scrolls sideways and the Name column stays in view.
 
 **Optic**: on a card, the Optic entry shows the optic's name, or its type when no make or model is set. In the table, a scope icon appears in the Optic column. Hover over either to see the manufacturer, model, type, magnification, focal plane, reticle, turret units, and zero distance.
 
@@ -940,9 +1042,69 @@ In both views, profiles are grouped by caliber. Firearms without a caliber appea
 
 ### 4.5 Firearm Datasheet
 
-Hover over a firearm's photo thumbnail, in card or table view, to open its **datasheet**: the full photo, name, Type and Action badges, Barrel, Twist, Serial, and Price, the **Optics** section (if set), and Notes. It's read-only. Move the pointer away to close it.
+Hover over a firearm's photo thumbnail, in card or table view, to open its **datasheet**: the full photo, name, Type and Action badges, Barrel, Twist, Serial, and Price, the **Optics** section (if set), and Notes. It also shows a bar each for **Barrel life**, **Cleaning** and, on semi-autos, **Recoil spring**, as *used / limit rds*, marked **Due** when due. It's read-only. Move the pointer away to close it.
 
 ![Screenshot: Firearm datasheet popup showing photo, badges, specs, Optics section, and notes](./images/firearm-datasheet.png)
+
+### 4.6 Maintenance Log
+
+Click 🔧 **Maintenance** on a firearm, or a **Cleaning due** or **Spring due** pill, to open its maintenance log.
+
+The top shows where the firearm stands: **Cleaning** (rounds since the last cleaning against the interval) and, on semi-autos, **Recoil spring**. Each has a bar and a note: the last date, or *Due for cleaning* / *Due for a new spring*. An interval you didn't set reads *(typical)*.
+
+**Add an entry**
+
+| Field | Description |
+|-------|-------------|
+| **Date** *(required)* | When the work was done. |
+| **Type** | **Cleaning**, **Lubrication**, **Inspection**, **Part replaced**, **Recoil spring replaced**, **Barrel replaced**, **Repair / gunsmith**, **Upgrade**, or **Other**. |
+| **Part** | Shown for Part replaced, Repair / gunsmith and Upgrade, e.g. *extractor*. |
+| **Round Count** | The firearm's round count at the time. Leave it empty to use the Range Log count on that date. |
+| **Cost** | Parts, supplies or gunsmith fees. |
+| **Notes** | What was done, what you noticed. |
+
+Click **Add Entry**. What each type changes:
+- **Cleaning** restarts the cleaning count.
+- **Barrel replaced** restarts barrel life on that date.
+- **Recoil spring replaced** restarts the spring count on that date.
+
+The list below shows every entry, newest first: **Date**, **Type**, **Rounds**, **Cost** and **Notes**. Use the pencil to edit an entry (**Cancel Edit** drops the change) and the bin to delete one.
+
+![Screenshot: Maintenance dialog with the Cleaning and Recoil spring bars, the entry form and the list of entries](./images/maintenance-log.png)
+
+### 4.7 Firearm Log Report
+
+The **Firearm Log** is a printable report of how you've used your firearms. Open it two ways:
+- **Firearm Log** in the page header, for all firearms
+- 📄 **Firearm Log** on a firearm's row or card, for that firearm
+
+The options sit above the preview:
+
+| Option | Choices |
+|--------|---------|
+| **Firearm** | **All firearms**, one firearm, or several. The list has a search box. With none ticked, the report covers all of them. Archived firearms are listed as *(archived)*. |
+| **Period** | **3 mo**, **6 mo**, **1 yr**, **3 yrs**, **5 yrs** or **All**. |
+| **Units** | **Imperial** or **Metric**. |
+| **Groups** | Which group unit leads: **MOA** or **in** (**MIL** or **cm** in metric). |
+| **Include** | **Shooting history**, **Analytics**, **Maintenance** and **Detail tables**. All but Detail tables start ticked. |
+| **Binder** | Room for punched holes, as in the other reports (see [6.2](#62-managing-range-sessions)). |
+
+The app remembers your choices. Click **Print Log** to print.
+
+**One firearm**
+
+The report shows **Sessions**, **Rounds fired**, **Last outing** and **Loads fired**, then a **Condition** table: barrel, recoil spring (semi-autos) and cleaning, each with a bar, *x of y* rounds and a status. Then the parts you included:
+- **Analytics**: **Tightest group**, **Best single group**, **Lowest SD** and **Velocity range**, then charts of **Average velocity**, **Velocity SD** and **Group size** over time. Each load has its own line, colour and marker shape, up to 8 loads. With **Detail tables**, a **Loads fired** table follows, tightest group first.
+- **Shooting history**: a chart of rounds fired per session. With **Detail tables**, a table of every session follows.
+- **Maintenance**: the maintenance log for the period, with **Date**, **Work done**, **Round count**, **Cost** and **Notes**.
+
+**Several firearms**
+
+The first page is an overview: **Firearms**, **Sessions**, **Rounds fired** and **Need attention** (a worn barrel, or cleaning or a spring due). A table lists each firearm with its sessions, rounds, barrel life, service, last outing, and with Analytics its best average group and lowest SD. A chart shows the rounds fired by every firearm. Then each firearm gets its own chapter, starting on a new page, with the same content as a one-firearm report.
+
+In the preview, hover over a point on a chart to see its values.
+
+![Screenshot: Firearm Log dialog for one firearm, with the Condition table and the analytics charts](./images/firearm-log-report.png)
 
 ---
 
@@ -974,7 +1136,6 @@ For a shotshell load, COAL and CBTO are hidden, **Brass override** becomes **Hul
 Component lots only fill in automatically for new entries. Older entries stay blank, since today's lots may not be the ones you used then; edit an entry to add them if you know them.
 
 ![Screenshot: journal edit dialog showing the charge, COAL, and brass override fields](./images/journal-editor.png)
-
 
 **Set the starting lot number**
 
@@ -1071,11 +1232,32 @@ You can review and change every field before printing:
 
 You can also print from any card in **My Ammo** with its print button. LOT and QTY are then left blank.
 
+Labels print a small Reloading Tracker credit with the app's address. To leave it off, turn off **Credit on Printouts** in Settings (see [Section 12](#12-settings--about)).
+
 While a load has an open charge workup (see [2.5](#25-charge-workup-load-development)), labels printed from My Ammo leave the charge blank, so you can write it in. Labels printed from the Journal always show the lot's charge.
 
 ![Screenshot: print label dialog showing LOT and QTY pre-filled from a journal entry.](./images/label-print.png)
 
-To print several labels at once, tick the checkbox at the start of each journal row you want, then click **Print N Labels** at the top of the list. The dialog previews each selected label on the left, three across like the label sheet, with changed values in blue. On a smaller window the previews show two across, or one. On the right, pick the number of copies of each, the fields to print, and where to start on the sheet.
+**QR labels**
+
+A label can print as text or as a QR code:
+- **Text** prints the load, to read by eye.
+- **QR** prints a QR code beside a large lot number, so **Scan Box** in the Range Log can read it (see [6.6](#66-scan-box)).
+
+In the label dialog, pick **Text** or **QR** in **Place as**, then click the positions on the Avery 5160 sheet (3 × 10). Click a position again to clear it. You can mix both kinds on one sheet. QR positions are marked **QR**, and the footer counts them, e.g. *4 labels selected · 2 QR*.
+
+A QR label shows, from top to bottom:
+- **LOT** and the lot number in large type, with the rounds at the top right
+- the caliber
+- values that differ from the recipe, in blue and shortened (**PWD**, **CSE**, **COAL**, **CBTO**)
+- the date
+- the app's web address, when **Credit on Printouts** is on
+
+The QR code holds the lot number, the load name, the bullet, the powder and charge, and the COAL or CBTO. A phone camera can read it too. Printed from My Ammo, with no lot, the code holds the load instead.
+
+![Screenshot: Print Ammo Labels dialog with Place as set to QR and a mix of text and QR positions on the label sheet](./images/label-qr.png)
+
+To print several labels at once, tick the checkbox at the start of each journal row you want, then click **Print N Labels** at the top of the list. The dialog previews each selected label on the left, three across like the label sheet, with changed values in blue. On a smaller window the previews show two across, or one. On the right, pick the **Label style** (**Text** or **QR**, for every label in the batch), the number of copies of each, the fields to print, and where to start on the sheet.
 
 ### 5.4 Journal Statistics
 
@@ -1095,6 +1277,23 @@ The **summary panel** on the right of the Journal tab sums up the lots in view. 
 
 These totals update as you add entries. Each lot is costed at its locked-in rate (see [5.2](#52-managing-journal-entries)).
 
+### 5.5 Printing the Reloading Log
+
+Click **Print Report** at the top of the Journal to print your reloading log. It prints the lots the Journal shows, so set the search, caliber chips and filters first.
+
+The **Reloading Log Report** dialog has these options:
+
+| Option | Description |
+|--------|-------------|
+| **From** / **To** | The date range. It starts from your first lot in view up to today. **All dates** puts that range back. |
+| **Contents** | How many lots are in range, and *as filtered in the Journal* when filters are on. |
+| **Binder** | Room for punched holes (see [6.2](#62-managing-range-sessions)). |
+| **Include: Components used** | Adds a card with the components the lots used, and how much of each. On to start. |
+
+The report starts with **Lots**, **Rounds loaded** (and how many loads) and **Cost**, with the cost per round. Each lot follows with its number, date, load, caliber, rounds and cost, and the powder, bullet, charge, COAL, CBTO, primer and case it used. Filters in use are listed at the top. Click **Print Report** to print it. The button is greyed out when no lots are in range.
+
+![Screenshot: Reloading Log Report dialog with the From and To dates and the Components used card](./images/journal-report.png)
+
 ---
 
 ## 6. Range Log
@@ -1105,7 +1304,7 @@ Use the **Range Log** to record what happens after the ammo leaves the bench. Ad
 
 ### 6.1 Logging a Range Session
 
-For a quick entry with one load, use 🎯 **Log to Range Log** on factory ammo in My Ammo (see [2.3](#23-managing-ammo-entries)) or on a lot in the Journal (see [5.2](#52-managing-journal-entries)).
+For a quick entry with one load, use 🎯 **Log to Range Log** on factory ammo in My Ammo (see [2.3](#23-managing-ammo-entries)) or on a lot in the Journal (see [5.2](#52-managing-journal-entries)). At the range, you can also scan a box's QR label with **Scan Box** (see [6.6](#66-scan-box)).
 
 Click **+ Log Session** at the top of the Range Log. Fill in:
 
@@ -1174,13 +1373,11 @@ Click **Save Session** when done.
 **Unit system**
 The **Imperial / Metric** toggle in the page header switches how velocity, group size, and distance are shown in the Range Log (including the form) and the Target Comparison table. Both places share the setting, and it's remembered. Only the display changes; your recorded numbers stay as entered.
 
-
 ### 6.2 Managing Range Sessions
 
 Sessions are listed newest first. Search, starred filters, and statistics selections stay in place when you switch tabs. They clear when you clear them or restart the app. Each lot chip shows average speed, SD, and group size. Hover over a chip to see its shots. Click a chip to open the ammo **Data Sheet**. Click **Show in My Ammo** to open the ammo in My Ammo. Click a row to open the **range report** below. It shows the ammo, velocity, shot string, and targets for every lot.
 
 **Best group marking**: for each firearm, the lot with the smallest group gets a gold bullseye on its lot badge. It moves when you add a better group.
-
 
 Each session row has action buttons on the right:
 
@@ -1201,7 +1398,7 @@ At the top: the firearm and its specs, the date, distance, rounds, conditions an
 - The load name, with its lot number, type (Reload or Factory) and status.
 - Average velocity, SD, ES and group size. The average shows how sure it is: *± 7.8 fps at 95%* means the true average is very likely within 7.8 fps.
 - **Lot ammo**: the recipe used for this lot, with ✱ next to values changed from the recipe. Next to it: the lot number, when the lot was pressed, its size, and the rounds fired today. Range, Journal and load notes follow.
-- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. In both views, the slowest shot is red and the fastest is green, on the chart and in the list. The report prints the view you picked.
+- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. In both views, the slowest shot is red and the fastest is green, on the chart and in the list. In the preview, hover over a shot to see its number, its speed and how far it is from the average. The report prints the view you picked.
 - **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: where the group hit, the bullet diameter and target notes, and **Velocity details** (shots, slowest, fastest, median and CV) when the lot has a shot string. The full group statistics follow.
 
 The options sit in a panel above the preview, each with its name on top. How the report reads is on the left, **Binder** on the right, and **Include** on a row below. Only the preview scrolls; the options stay in view. The report prints as you set it:
@@ -1273,8 +1470,6 @@ The panel has two sections:
 
 The load with the best (smallest) group **for its caliber** gets the same gold bullseye, so your standout recipe in each caliber is easy to spot. The cards also help during load development: you can see which recipes group best or hold the most consistent velocity.
 
----
-
 ### 6.5 Field Sheet
 
 The **Field Sheet** is a page to print and take to the range. You fill it in by hand while you shoot, then log the session from it. It is laid out like the range report, so the numbers go back into the app in the same order.
@@ -1307,6 +1502,29 @@ With one ammo, the whole sheet fits on one page, shrunk a little if needed. With
 ![Screenshot: a printed Field Sheet](./images/field-sheet-printed.png)
 
 With no ammo picked, the sheet has one blank ammo card. **Copies** prints up to 5 copies of the sheet, each starting on a new page, so you have spares for a long day. With **Double-sided** binder printing, the copies run back to back with no blank pages between them. The preview shows the pages as they print, and the **Units** and **Binder** switches work as in the other reports.
+
+### 6.6 Scan Box
+
+**Scan Box** logs rounds fired by reading the QR code on a box label (see [5.3](#53-printing-a-lot-label)). It's handy at the range: scan the box you shot from instead of looking up the lot.
+
+1. Click the **Scan Box** button (a QR code icon) in the Range Log header.
+2. Hold the label's QR code inside the frame and keep it still. On a front camera, the picture is mirrored like a mirror.
+3. When the code reads, the frame flashes green and the **Log to Range Log** dialog opens with the load and lot filled in.
+4. Enter the **Rounds fired**, check the **Firearm** and **Distance**, and save, as in [5.2](#52-managing-journal-entries).
+
+No camera, or the code won't read? Click **Use a Photo** and pick a photo of the label. The photo needs the whole QR code in view.
+
+If the code can't be used, the dialog says why:
+- *This code is not a Reloading Tracker box label.*
+- *Lot N is not in your Journal.*
+- *The load on this label is not in your loads.* (a label printed from My Ammo)
+- *No QR code found in this photo.*
+
+You can drag the dialog by its title bar to see what's behind it. The desktop app asks for camera access the first time.
+
+![Screenshot: Scan Box dialog reading a QR box label with the camera](./images/scan-box.png)
+
+---
 
 ## 7. Targets
 
@@ -1435,7 +1653,8 @@ For best results, the holes should contrast with the target. Put a dark backgrou
 What to expect:
 
 - Each hole gets a numbered marker. The numbers don't show firing order.
-- Calibration marks, QR codes and printed labels are ignored.
+- Calibration marks, QR codes, printed labels, and printed numbers and letters are ignored.
+- A second shot that tore into a hole beside it gets its own marker.
 - Running it again won't mark the same hole twice.
 - A hole cut off by the edge of the screen is skipped, so zoom out if you want it included.
 - Shots go into the selected group. If there are no groups yet, Group 1 is created. The button is disabled on the **All** tab when you have groups, and on the **Agg.** tab.
@@ -1838,10 +2057,11 @@ The dialog shows:
 
 Click **Print Sheet** to send it to your printer. Targets print at true size.
 
+The bottom-left corner prints a small Reloading Tracker credit, with a QR code to the website. Auto Place ignores it. To leave it off, turn off **Credit on Printouts** in Settings (see [Section 12](#12-settings--about)).
+
 ---
 
 ## 8. Performance
-
 
 The **Performance** tab answers one question: *which load shoots best?* It puts every load you have fired side by side, reloads and factory ammo alike, with bars you can compare at a glance.
 
@@ -2057,21 +2277,13 @@ Use the **Search** box above the selection list to filter by name, caliber, type
 
 ## 11. Guided Tour
 
-Click **Tour** in the top navigation bar to start the built-in walkthrough.
+Open **About** and click **Start Guided Tour**.
 
-The tour highlights the main parts of the app and shows:
+The tour is short. It shows each section in workflow order, plus the key workflows: logging a session from journal lots, the Field Sheet, Auto Place, and linking a target to a range session. It ends with backing up your data.
 
-- how to add and manage ammo entries
-- how to use the inventory and linked components
-- how to build and manage firearm profiles in the Firearms Registry
-- how to log pressing sessions in the Journal and assign lot numbers
-- how to record range sessions in the Range Log and track lot performance in the field
-- how to compare reloads and factory ammo
-- how to use the break-even analysis
-- how to switch between simple selection and reload round-count analysis
-- which values to check in the analysis stats cards
+The tour runs on its own the first time you open the app. After an update, it shows only what's new, if anything.
 
-Close the tour at any time. It helps new users find their way.
+Close the tour at any time.
 
 ---
 
@@ -2086,10 +2298,23 @@ The top right of the header has an **About** button and a **Settings** button.
 - **Decimal Places**: sets decimals for per-round costs and powder or shot stock. The app keeps the full value and only rounds what you see. Box totals always show two decimals
 - **Paper Size**: sets **Letter** or **A4** for printed reports and new target sheets. The binder holes follow the paper size
 - **Save Photo Location**: keeps the GPS location stored in target photos. Turn it off to remove the location when you load a photo
+- **Credit on Printouts**: prints a small Reloading Tracker credit on box labels and target sheets, so other shooters can find the app. Target sheets also get a QR code to the website. It is on by default
 
 ![Screenshot: Settings showing the configuration of the application](./images/app-settings.png)
 
 The app starts in the **dark theme**. With **Follow System Theme** on, it follows your operating system. The theme toggle in the header switches back to manual light/dark mode.
+
+**About**
+
+About shows the version, author, and license. It links to:
+
+- the user guide and the website, [fmalpartida.github.io](https://fmalpartida.github.io)
+- the latest desktop version
+- GitHub Discussions, for questions and feature requests
+
+Use **Start Guided Tour** to run the tour again (see [Section 11](#11-guided-tour)).
+
+![Screenshot: About window showing the version and the four links](./images/about-dialog.png)
 
 ---
 
