@@ -217,7 +217,7 @@ After a range trip, open the **Range Log** and add a session. Choose the firearm
 
 From the **Journal**, click **Log to Range Log** on a lot. For factory ammo, use the target icon on its card in **My Ammo**.
 
-For velocity, paste a shot string or import a Garmin Xero CSV. The app calculates average, ES, and SD.
+For velocity, paste a shot string, or import it from a Garmin Xero, a Xero CSV or a ShotView Excel (.xlsx) export. The app calculates average, ES, and SD.
 
 Click a session to open its range report. Star sessions with good results so you can find them when you choose what to reload next.
 
@@ -1338,7 +1338,7 @@ For every lot you can also record how it performed:
 | **Shots** | Number of shots in the group |
 | **Cold bore** | Cold bore rounds fired |
 | **Fouling** | Fouling shots fired before recording |
-| **Shot string** | Optional. Each shot's velocity from your chronograph, separated by commas or spaces, e.g. *2810, 2815, 2798*. Or import it from a Garmin Xero. See below. |
+| **Shot string** | Optional. Each shot's velocity from your chronograph, separated by commas or spaces, e.g. *2810, 2815, 2798*. Or import it from a Garmin Xero, a CSV or an Excel file. See below. |
 | **Notes** | Per-lot observations |
 
 **Entering a shot string**
@@ -1361,10 +1361,27 @@ A session whose shots are already in the app says where under its date: the date
 
 ![Screenshot: Import from Xero dialog with shot charts and the In this session and Imported pills](./images/range-log-xero-import.png)
 
-Without a connected Xero, or in another browser, use a CSV instead. Export the session from the Garmin Xero app as a CSV. Then click **Import CSV** next to the shot string and pick the file. The speed of every shot fills the shot string. Speeds are converted to fps or m/s to match your unit setting. Importing adds the shots after the ones already in the field, so you can import several sessions for one lot. If every shot in the file is already there, nothing is added and a note says so. If the file has no shot table, a message says so and the field is left as it was.
+**Importing a CSV**
+Without a connected Xero, or in another browser, use a CSV instead. Export the session from the Garmin Xero app as a CSV. Then click **Import File** next to the shot string and pick the file. The speed of every shot fills the shot string. Speeds are converted to fps or m/s to match your unit setting. Importing adds the shots after the ones already in the field, so you can import several sessions for one lot. If every shot in the file is already there, nothing is added and a note says so. If the file has no shot table, a message says so and the field is left as it was.
+
+**Importing a ShotView Excel file**
+The Garmin ShotView app can export several sessions at once as one Excel file (.xlsx). Each tab in the file holds one session.
+
+1. Export the sessions from ShotView as an Excel file.
+2. Click **Import File** next to the shot string and pick the .xlsx file.
+3. A list of the sessions in the file opens, newest first. It is the same list as for a connected Xero, titled with the file name.
+4. Tick one or more sessions, then click **Import**.
+
+Each session shows the name you gave it in ShotView next to its date. The shot count, Avg, ES, SD, Min, Max and the shot chart work as described above. So do the **In this session** and **Imported** pills: a session already in a range session can't be added twice. Untick a session that is in this range session to take its shots out. The **Import** button stays greyed out until you tick or untick something.
+
+Speeds are converted to fps or m/s to match your unit setting. Tabs without shots are skipped. If the file has no sessions, a message says so and the field is left as it was.
+
+![Screenshot: Import dialog listing the sessions of a ShotView Excel file, each with its name, stats and shot chart](./images/range-log-xlsx-import.png)
+
+In the desktop app, **Import File** is hidden while a Xero is plugged in. Unplug it to import a CSV or Excel file.
 
 **Charting a shot string**
-Once a lot has a shot string, a **Chart** button appears next to **Import CSV**. Click it to open the chart. It plots every shot in order, with the average as a blue line, a shaded band for ±1 SD around it, and dashed lines at the minimum and maximum. Above the chart you see the shot count, Avg, Min, Max, ES and SD. Hover over a point to see that shot's speed and how far it is from the average.
+Once a lot has a shot string, a **Chart** button appears next to **Import File**. Click it to open the chart. It plots every shot in order, with the average as a blue line, a shaded band for ±1 SD around it, and dashed lines at the minimum and maximum. Above the chart you see the shot count, Avg, Min, Max, ES and SD. Hover over a point to see that shot's speed and how far it is from the average.
 
 Use the **⧉** button on a lot row to copy it when you fired several similar lots. At least one lot needs ammo selected before you can save.
 
