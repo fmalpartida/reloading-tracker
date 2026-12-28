@@ -1352,14 +1352,30 @@ Plug the Garmin Xero into your computer with its USB cable. It shows up as a dri
 
 ![Screenshot: Import from Garmin Xero when chrono plugged into computer](./images/range-log-import-option.png)
 
-A list of the sessions on the Xero opens. Each one shows its date, shot count, Avg, ES, SD, Min and Max. A thin chart below shows the shots in the order fired. The dashed line is the average and the dotted lines are one SD either side. The slowest shot is red and the fastest is green. Sessions from the range session's date are listed first. Tick one or more sessions, then click **Import**. The button shows how many sessions and shots you picked. Their shots fill the shot string, oldest session first. The app only reads the Xero; it never changes it.
+A list of the sessions on the Xero opens. Sessions are grouped under a header for each day, newest first. The range session's own date comes first, marked **Same day as this range session**. The header stays at the top while you scroll. Each session shows its time, shot count, Avg, ES, SD, Min and Max. A thin chart below shows the shots in the order fired. The dashed line is the average and the dotted lines are one SD either side. The slowest shot is red and the fastest is green. Tick one or more sessions, then click **Import**. The button shows how many sessions and shots you picked. Their shots fill the shot string, oldest session first. The app only reads the Xero; it never changes it.
 
 A session whose shots are already in the app says where under its date: the date, firearm and lot of that range session. The app finds it from the shots themselves, so it works for sessions imported from a CSV too. It still finds it if you deleted a few shots afterwards, up to one in five.
 
 - **Already in this range session**: a green **In this session** pill, and the session is ticked. The list opens on the first one in the lot row you clicked Import on, or else the first in this range session. Untick it and click the button to take its shots out of the shot string. Other shots in the field stay. If no shots are left, Avg, ES and SD are cleared too.
-- **In another range session**: an orange **Imported** pill, a dashed border and a grey check. The session is faded and can't be ticked, so its shots aren't added twice. To change it, open that range session.
+- **In another range session**: an orange **Imported** pill, a dashed border and a grey check. The session is folded to one short row: its time, shot count, average, and where it is. It can't be ticked, so its shots aren't added twice. Click it to show or hide its stats and chart. To change it, open that range session.
 
 ![Screenshot: Import from Xero dialog with shot charts and the In this session and Imported pills](./images/range-log-xero-import.png)
+
+**Naming a session**
+Sessions read from the Xero over USB have no name, only a time. To tell them apart, name them in the list:
+
+1. Click the pencil next to the session's title.
+2. Type a name, e.g. the charge, *4.3*, or the lot, *108*.
+3. Press **Enter**, or click away. Press **Esc** to cancel.
+
+The name becomes the session's title, with its time below. The app keeps the name on this computer, so the session shows it the next time you import. Clear the name to go back to the time. The name is only kept in the app; the Xero is not changed.
+
+![Screenshot: Import from Xero list with a session being named](./images/range-log-xero-rename.png)
+
+**Importing into several lots at once**
+When the range session has more than one lot row, you can fill them all in one import. Each ticked session shows a row picker, e.g. **Row 2 · Lot 108**. A session you tick goes to the row you clicked Import on. Pick another row to send it there. Click **Import**. Each row gets the shots of its sessions, and its Avg, ES and SD are worked out again.
+
+![Screenshot: Import from Xero list with each ticked session sent to a different lot row](./images/range-log-xero-rows.png)
 
 **Importing a CSV**
 Without a connected Xero, or in another browser, use a CSV instead. Export the session from the Garmin Xero app as a CSV. Then click **Import File** next to the shot string and pick the file. The speed of every shot fills the shot string. Speeds are converted to fps or m/s to match your unit setting. Importing adds the shots after the ones already in the field, so you can import several sessions for one lot. If every shot in the file is already there, nothing is added and a note says so. If the file has no shot table, a message says so and the field is left as it was.
@@ -1372,7 +1388,7 @@ The Garmin ShotView app can export several sessions at once as one Excel file (.
 3. A list of the sessions in the file opens, newest first. It is the same list as for a connected Xero, titled with the file name.
 4. Tick one or more sessions, then click **Import**.
 
-Each session shows the name you gave it in ShotView next to its date. The shot count, Avg, ES, SD, Min, Max and the shot chart work as described above. So do the **In this session** and **Imported** pills: a session already in a range session can't be added twice. Untick a session that is in this range session to take its shots out. The **Import** button stays greyed out until you tick or untick something.
+The name you gave a session in ShotView is its title, in bold, with its time below. Sessions read from the Xero over USB have no name, so their time is the title until you name them. You can also rename a ShotView session in the list, and send sessions to different lot rows, as described above. The shot count, Avg, ES, SD, Min, Max and the shot chart work as described above. So do the **In this session** and **Imported** pills: a session already in a range session can't be added twice. Untick a session that is in this range session to take its shots out. The **Import** button stays greyed out until you tick or untick something.
 
 Speeds are converted to fps or m/s to match your unit setting. Tabs without shots are skipped. If the file has no sessions, a message says so and the field is left as it was.
 
@@ -1381,7 +1397,20 @@ Speeds are converted to fps or m/s to match your unit setting. Tabs without shot
 In the desktop app, **Import File** is hidden while a Xero is plugged in. Unplug it to import a CSV or Excel file.
 
 **Charting a shot string**
-Once a lot has a shot string, a **Chart** button appears next to **Import File**. Click it to open the chart. It plots every shot in order, with the average as a blue line, a shaded band for ±1 SD around it, and dashed lines at the minimum and maximum. Above the chart you see the shot count, Avg, Min, Max, ES and SD. Hover over a point to see that shot's speed and how far it is from the average.
+Once a lot has a shot string, a **Chart** button appears next to **Import File**. Click it to open the chart.
+
+A table above the chart shows the shot count, Avg, ES, SD, CV and Median. CV (coefficient of variation) is the SD as a percentage of the average. It lets you compare consistency across loads with different speeds: lower is more consistent.
+
+When the lot has **Cold bore** rounds, the table has a second row, **Without cold bore**. It leaves the first shots out, as many as the Cold bore field says. That shows how much the cold bore shots change your numbers.
+
+The chart plots every shot in the order fired:
+- The dashed line is the average. The shaded band is one SD either side.
+- The slowest shot is red and marked **Min**. The fastest is green and marked **Max**.
+- Cold bore shots are hollow circles.
+
+Hover over a point to see that shot's speed and how far it is from the average.
+
+![Screenshot: Shot string chart with the stats table and a cold bore shot](./images/range-log-shot-chart.png)
 
 Use the **⧉** button on a lot row to copy it when you fired several similar lots. At least one lot needs ammo selected before you can save.
 
@@ -1401,11 +1430,11 @@ Each session row has action buttons on the right:
 | Button | Action |
 |--------|--------|
 | ★ Star | Marks the session as a reference (see [Starring Sessions](#63-starring-sessions)) |
-| ✏️ Edit | Opens the session for editing, including adding and removing lots |
+| ✏️ Edit | Opens the session for editing, including adding and removing lots. Linked targets stay on their lot. A removed lot's targets are unlinked. |
 | 🎯 Target | Opens the linked target in the Targets tab. When the session has several targets (for example one per lot), it opens a menu to pick one. Shown only when a target is linked. |
 | ↗ Journal | Opens the Journal at the session's lot. Shown only when a lot came from the Journal. With several, it opens the first. |
 | Range report (a page with a chart) | Opens the range report (see below). It lights up when you point at the row, since clicking the row opens it too. |
-| ⋯ More | **Print report** opens the range report, ready to print. **Duplicate** copies the session, handy for regular outings with the same firearm at the same place. **Delete** removes the session and all its lots for good. |
+| ⋯ More | **Print report** opens the range report, ready to print. **Duplicate** copies the session, handy for regular outings with the same firearm at the same place. **Split by lot** turns a session with several lots into one session per lot (see below). **Delete** removes the session and all its lots for good. Its linked targets stay in Targets, unlinked. |
 
 **Range report**
 
@@ -1415,8 +1444,8 @@ At the top: the firearm and its specs, the date, distance, rounds, conditions an
 - The load name, with its lot number, type (Reload or Factory) and status.
 - Average velocity, SD, ES and group size. The average shows how sure it is: *± 7.8 fps at 95%* means the true average is very likely within 7.8 fps.
 - **Lot ammo**: the recipe used for this lot, with ✱ next to values changed from the recipe. Next to it: the lot number, when the lot was pressed, its size, and the rounds fired today. Range, Journal and load notes follow.
-- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. In both views, the slowest shot is red and the fastest is green, on the chart and in the list. In the preview, hover over a shot to see its number, its speed and how far it is from the average. The report prints the view you picked.
-- **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: where the group hit, the bullet diameter and target notes, and **Velocity details** (shots, slowest, fastest, median and CV) when the lot has a shot string. The full group statistics follow.
+- **Velocity**: pick the view with the **Velocity** switch at the top of the dialog. **Per shot** plots each shot in the order fired, which shows drift, such as speed climbing as the barrel heats. **Distribution** shows one dot per shot along the speed axis, which shows how the speeds spread. Both show the average as a line and one SD either side as a shaded band. The speeds are listed below, numbered in the order fired. In both views, the slowest shot is red and the fastest is green, on the chart and in the list. In the preview, hover over a shot to see its number, its speed and how far it is from the average. When the lot has **Cold bore** rounds, those first shots are hollow on the chart and marked **CB** in the list. Without a linked target, a line below gives the shot count, Avg, ES and SD **Without cold bore**. The report prints the view you picked.
+- **Target analysis**: when a target analysis is linked to the lot, the same layout as the target report (see [7.1.8](#718-printing-a-target)). The photo is drawn exactly as Target Analysis shows it, with its stats table and scale, and sits on the left. Beside it: where the group hit, the bullet diameter and target notes, and **Velocity details** (shots, slowest, fastest, median and CV) when the lot has a shot string. When the lot has **Cold bore** rounds, Velocity details shows two columns side by side: **All** shots and **No cold bore**, with Avg, ES and SD added. That shows how much the cold bore shots change your numbers. The full group statistics follow.
 
 The options sit in a panel above the preview, each with its name on top. How the report reads is on the left, **Binder** on the right, and **Include** on a row below. Only the preview scrolls; the options stay in view. The report prints as you set it:
 - **Units**: **Imperial** or **Metric**. It starts at the Range Log setting, and a change here becomes the Range Log setting too. It converts everything at once: velocities (fps or m/s), distances (yd or m), and groups (in or mm/cm, MOA or MIL). Targets are measured again in the chosen units, whatever units they were saved with.
@@ -1424,6 +1453,8 @@ The options sit in a panel above the preview, each with its name on top. How the
 - **Velocity**: **Per shot** or **Distribution**, see above.
 - **Target photos** (Include row): untick it to leave the photos out. The app remembers this choice.
 - **Binder**: leaves room to punch 3 holes for a binder, with the holes faintly marked on every page. **Single-sided** puts them on the left of every page. **Double-sided** puts them on the left of odd pages and the right of even pages; also turn on two-sided printing in your print dialog. **Off** prints with normal margins. Every report has this switch, and your choice is kept for all of them.
+
+![Screenshot: Velocity section of a range report with a cold bore shot](./images/range-report-cold-bore.png)
 
 ![Screenshot: range report preview with page labels and the Binder switch](./images/range-report-preview.png)
 
@@ -1450,6 +1481,26 @@ The dialog prints everything in one go:
 ![Screenshot: Print Reports dialog for several sessions](./images/range-log-batch-print.png)
 
 Untick either kind in the **Include** row to leave it out; the app remembers what you picked. The **Units**, **Highlight**, **Velocity**, **Target photos** and **Binder** options apply to every report. Ammo range reports include the sections you last picked in the Ammo Range Report. Each report starts on a new page and keeps its own page numbers. With **Double-sided** binder printing, each report starts on the front of a sheet, with a blank back added when needed. That way you can take any report out of the binder on its own.
+
+**Combining sessions**
+
+Logged each lot as its own session on the same trip? Combine them into one range session.
+
+1. Tick the sessions you want to combine.
+2. Click **Combine N** in the page header.
+3. Check the message and click **Combine Sessions**.
+
+The lots of every session move to the first one in the list, in list order. The other sessions are deleted. Linked targets move with their lots, so the range report still shows each lot's target. Notes are joined. The combined session is starred if any of them was. If their conditions differ, the first session's are kept, and the message says so.
+
+Only sessions from the same day, with the same firearm, at the same distance can be combined. Otherwise the button is greyed out. Point at it to see why.
+
+![Screenshot: Range Log with three sessions ticked and the Combine button](./images/range-log-combine.png)
+
+**Splitting a session**
+
+To do the reverse, open ⋯ **More** on a session with several lots and click **Split by lot**. Click **Split Session** to confirm. You get one session per lot. Each keeps the date, firearm, distance, conditions and notes. The first lot stays in the original session, with its star. Linked targets move with their lots.
+
+![Screenshot: More menu with Split by lot](./images/range-log-split.png)
 
 ### 6.3 Starring Sessions
 
@@ -1830,6 +1881,7 @@ Once linked:
 - The session's ammo, charge, and date show under the field, as in the list.
 - The linked lot's **CBTO** (or **COAL** when no CBTO is recorded) appears below the session, and in the printed target's Lot ammo.
 - In the Range Log, the linked session gets a **target icon**. Click it to come back here.
+- The link follows its lot. It stays on the right lot when you edit, combine or split the session. If you remove the lot or delete the session, the target is unlinked. It stays in Targets.
 - **Printing** the linked range session adds this target's image and key statistics automatically (see [Section 7.1.8](#718-printing-a-target) and [Section 6.2](#62-managing-range-sessions)).
 
 ![Screenshot: Notice after loading a marked photo, linked from the code printed on the target](./images/targets-auto-link.png)
