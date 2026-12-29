@@ -850,6 +850,8 @@ In My Ammo's expanded card, components linked to My Components show a small inve
 
 Each component can keep a list of your purchases: when you bought it, what you paid, and how much. The app uses it to work out the average price you paid and to show how the price has changed.
 
+When you add a new component with a price, its price, quantity and lot becomes its first purchase, dated today. Later restocks are added after it, so the first price is kept. Components added before 2.22.0 start with an empty history; backfill it as described below.
+
 **Restock: log a new purchase**
 
 Click 🛍️ **Restock** on a card or table row. The **Restock** dialog opens with these fields:
