@@ -1456,7 +1456,11 @@ The options sit in a panel above the preview, each with its name on top. How the
 - **Target photos** (Include row): untick it to leave the photos out. The app remembers this choice.
 - **Binder**: leaves room to punch 3 holes for a binder, with the holes faintly marked on every page. **Single-sided** puts them on the left of every page. **Double-sided** puts them on the left of odd pages and the right of even pages; also turn on two-sided printing in your print dialog. **Off** prints with normal margins. Every report has this switch, and your choice is kept for all of them.
 
+Cold bore factored in.
+
 ![Screenshot: Velocity section of a range report with a cold bore shot](./images/range-report-cold-bore.png)
+
+Binder settings for printing.
 
 ![Screenshot: range report preview with page labels and the Binder switch](./images/range-report-preview.png)
 
