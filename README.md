@@ -1785,6 +1785,8 @@ With 5 or more shots, a light blue **2σ ellipse** appears around the group. Lik
 
 ![Screenshot: Target canvas with the stats table and a flyer marked by a red triangle](./images/targets-canvas-stats-table.png)
 
+Detailed shot statistics.
+
 ![Screenshot: Target Analysis statistics panel showing shot count, extreme spread, mean radius, CEP50, windage and elevation offset rows](./images/targets-stats-panel.png)
 
 #### Group geometry
