@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- shopping bag -->
+  <path d="M5,7 L19,7 L20,21 L4,21 Z"/>
+  <!-- handle -->
+  <path d="M9,10 L9,6 C9,4 10.3,3 12,3 C13.7,3 15,4 15,6 L15,10"/>
+  <!-- plus: adds to stock -->
+  <line x1="12" y1="12" x2="12" y2="18"/>
+  <line x1="9" y1="15" x2="15" y2="15"/>
+</svg>
